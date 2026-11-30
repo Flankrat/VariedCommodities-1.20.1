@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Sheep;
+import net.minecraft.world.item.DyeableLeatherItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.registries.RegistryObject;
@@ -31,6 +32,7 @@ import noppes.vc.client.renderer.PedestalRenderer;
 import noppes.vc.client.renderer.ProjectileRenderer;
 import noppes.vc.client.renderer.TextBlockRenderer;
 import noppes.vc.client.renderer.WeaponRackRenderer;
+import noppes.vc.init.VCArmors;
 import noppes.vc.init.VCBlockEntities;
 import noppes.vc.init.VCEntities;
 import noppes.vc.init.VCItems;
@@ -158,6 +160,7 @@ public final class VCClient {
          event.register((stack, tint) -> rgb, block.get());
       });
       registerDyedItems(event);
+      registerLeatherColors(event);
 
       // 物品栏图标：原作 setColor 在 tile 为 null 时走 c = 15 - meta，
       // 与放下去时的初始颜色（DyeColor.byId(15 - 材质序号)）是同一个式子，故手里和地上同色
@@ -184,6 +187,16 @@ public final class VCClient {
       VCItems.ORB.forEach((color, item) -> registerDyed(event, color, item));
       VCItems.ORB_BROKEN.forEach((color, item) -> registerDyed(event, color, item));
       VCWeapons.ELEMENTAL_STAFF.forEach((color, item) -> registerDyed(event, color, item));
+   }
+
+   /**
+    * Paper crown and leather skirt: grey icons tinted with the item's dye colour (leather brown
+    * by default). The original ClientProxy.postinit registered this for both items; without it
+    * the icons stay grey. Only layer 0 is tinted, like vanilla leather armor.
+    */
+   private static void registerLeatherColors(RegisterColorHandlersEvent.Item event) {
+      event.register((stack, tint) -> tint > 0 ? -1 : ((DyeableLeatherItem) stack.getItem()).getColor(stack),
+              VCItems.PAPER_CROWN.get(), VCArmors.LEATHER_SKIRT.get());
    }
 
    private static void registerDyed(RegisterColorHandlersEvent.Item event,
