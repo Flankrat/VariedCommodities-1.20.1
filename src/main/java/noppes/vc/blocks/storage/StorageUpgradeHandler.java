@@ -1,5 +1,6 @@
 package noppes.vc.blocks.storage;
 
+import noppes.vc.compat.ironchest.IronChestsUpgrades;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
@@ -53,8 +54,12 @@ public final class StorageUpgradeHandler {
 
    @SubscribeEvent
    public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
-      InteractionResult result = StorageUpgrades.tryUpgrade(
+      // Iron Chests' upgrade items first (no sneaking needed, like on its chests), then the material upgrades
+      InteractionResult result = IronChestsUpgrades.tryUpgrade(
               event.getLevel(), event.getPos(), event.getEntity(), event.getHand());
+      if (result == InteractionResult.PASS) {
+         result = StorageUpgrades.tryUpgrade(event.getLevel(), event.getPos(), event.getEntity(), event.getHand());
+      }
       if (result != InteractionResult.PASS) {
          event.setCanceled(true);
          event.setCancellationResult(result);

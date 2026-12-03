@@ -18,9 +18,12 @@ public class ItemShieldBasic extends ShieldItem {
       super(props);
    }
 
-   /** 原版盾牌用木板修，VC 盾牌的材质各异且原作未设修复材料，故一律不可修。 */
+   /**
+    * Repairs with the material its id starts with, the one in its recipe (wooden, stone, iron, golden, diamond,
+    * bronze, emerald, demonic, mithril, frost). The NPC-only heater, crescent, scutum and tower shields have none.
+    */
    @Override
    public boolean isValidRepairItem(ItemStack shield, ItemStack material) {
-      return false;
+      return VCRepairMaterials.shieldRepairs(shield, material);
    }
 }

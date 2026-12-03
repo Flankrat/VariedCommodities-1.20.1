@@ -86,8 +86,8 @@ public final class StorageUpgrades {
 
    /**
     * Upgrades the crate at {@code pos} from exactly tier {@code from} to tier {@code to}, keeping its
-    * contents and facing. This is the hook for other mods' upgrade items (for example a modpack's
-    * tweaks mod letting Iron Chests' chest upgrades work on crates). It ignores the material-upgrade
+    * contents and facing. This is the hook for other mods' upgrade items (Iron Chests' upgrades use it,
+    * see {@code IronChestsUpgrades}). It ignores the material-upgrade
     * config and takes no items: the caller uses up its own item. Server side only.
     *
     * @return true if the crate was upgraded; false (nothing changed) if the block isn't a crate of

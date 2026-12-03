@@ -25,6 +25,17 @@ public class ItemArmorBasic extends ArmorItem {
       this.texture = texture;
    }
 
+   /**
+    * Most of this armor is built on vanilla armor materials, which would repair demonic armor (crafted from demonic
+    * ingots) with diamonds and full wooden armor (crafted from logs) with leather. The material named in the id
+    * comes first; armor whose id names none (costumes, crowns) keeps its armor material's rule.
+    */
+   @Override
+   public boolean isValidRepairItem(ItemStack armor, ItemStack repair) {
+      Boolean byId = VCRepairMaterials.armorRepairs(armor, repair);
+      return byId != null ? byId : super.isValidRepairItem(armor, repair);
+   }
+
    @Override
    public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String layer) {
       String suffix = slot == EquipmentSlot.LEGS ? "_2.png" : "_1.png";

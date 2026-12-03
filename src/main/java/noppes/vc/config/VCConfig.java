@@ -37,6 +37,7 @@ public final class VCConfig {
       public final ForgeConfigSpec.IntValue musketKnockback;
       public final ForgeConfigSpec.DoubleValue holyHandGrenadeStrength;
       public final ForgeConfigSpec.BooleanValue crateUpgrades;
+      public final ForgeConfigSpec.BooleanValue ironChestsUpgrades;
       /** 升级到各档所需的材料数；木质档不是升级目标，不在表中。 */
       public final Map<StorageTier, ForgeConfigSpec.IntValue> crateUpgradeCosts;
       /** 配方名 → 开关，逐条对应 {@link VCRecipeNames#ALL}。 */
@@ -71,6 +72,10 @@ public final class VCConfig {
                  .push("crateUpgrades");
          this.crateUpgrades = b.comment("Allow upgrading crates.")
                  .define("enabled", true);
+         this.ironChestsUpgrades = b.comment("With Iron Chests installed, its upgrade items (Wood to Iron, Iron to Gold...)",
+                         "also upgrade crates, tier for tier, like they upgrade its chests. Separate from \"enabled\"",
+                         "(the material upgrades above), so either can be used without the other.")
+                 .define("ironChestsUpgrades", true);
          Map<StorageTier, ForgeConfigSpec.IntValue> costs = new EnumMap<>(StorageTier.class);
          for (StorageTier tier : StorageTier.values()) {
             if (tier.material() != null) {
@@ -145,6 +150,11 @@ public final class VCConfig {
    /** 升级只发生在进世界之后，那时配置早已加载；未加载时按默认值（开启）处理。 */
    public static boolean crateUpgradesEnabled() {
       return !SPEC.isLoaded() || COMMON.crateUpgrades.get();
+   }
+
+   /** Iron Chests' upgrade items on crates; on when the config isn't loaded yet. */
+   public static boolean ironChestsUpgradesEnabled() {
+      return !SPEC.isLoaded() || COMMON.ironChestsUpgrades.get();
    }
 
    public static int crateUpgradeCost(StorageTier tier) {

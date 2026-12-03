@@ -6,6 +6,8 @@ The original mod stopped at 1.12.2 and its source code was never published, so t
 
 All the credit for the mod itself — the ideas, textures, models and sounds — goes to Noppes. The original mod page is [kodevelopment.nl](http://www.kodevelopment.nl/minecraft/varied-commodities).
 
+**About this fork:** this is Flankrat's fork of [muxi114514's port](https://github.com/muxi114514/VariedCommodities-1.20.1), kept as its own version (`1.2-fork.N`) so changes don't have to wait on upstream. It's based on the released 1.2 (the upstream repo's source is older than that release, so the first commit here brings it up to 1.2, checked against the released jar's bytecode). Everything below that isn't in the original is listed under *What's different* and *New*; muxi is welcome to take any of it upstream.
+
 ## What's in it
 
 Pretty much everything from the 1.12.2 version:
@@ -27,6 +29,8 @@ Pretty much everything from the 1.12.2 version:
 - **The book stand works like a shelf for one book.** Put a book in, take it out, or read a written book right there. It doesn't open an editor in place like the original did.
 - **Big signs and tombstones lock after the first write** in survival, and the lock now actually survives a reload. Creative mode can still edit them.
 - **JEI support is built in.** Back on 1.12 you needed a separate mod for it.
+- **Weapons, armor and shields can be repaired.** The original set no repair items, so nothing from VC could be fixed in an anvil (or reforged by mods that use the repair item). Each material now repairs with what its recipe uses: planks for wood, stone, iron and gold ingots, diamonds, emeralds, bronze ingots (`forge:ingots/bronze`), demonic and mithril ingots, packed ice for frost. Shields and armor go by the material in their id, so demonic armor takes demonic ingots rather than the diamonds of the vanilla armor material it's built on. The NPC-only shields and costume armor stay as they were.
+- **The leather skirt is leather coloured.** It used vanilla's grey leather texture without the leather tint (since 1.14 only dyeable items get it), so it looked like metal. It's dyeable again like on 1.12, and the paper crown's and skirt's icons are tinted too.
 
 ## New: crate upgrades
 
@@ -46,7 +50,9 @@ Sneak and right-click a crate while holding the material. You can skip tiers (wo
 
 There's also a one-slot **dirt crate**. It has no recipe and isn't an upgrade, so a modpack can hand it out as a joke reward.
 
-Other mods can upgrade a crate from one exact tier to another with `StorageUpgrades.upgradeInPlace(level, pos, from, to)`, for example to make another mod's upgrade items work on crates. The netherite crate was removed; one left in an old world turns into an obsidian crate (its first 108 slots are kept).
+**With Iron Chests installed, its upgrade items work on crates too**, tier for tier, like on its chests (no sneaking needed): a Wood to Iron upgrade turns a wooden crate into an iron crate, Diamond to Obsidian a diamond crate into an obsidian crate, and so on. The crate has to be exactly the upgrade's "from" tier, keeps its contents and facing, and the upgrade is used up (not in creative). Iron Chests isn't required; `ironChestsUpgrades` in the config turns this off, separately from the material upgrades.
+
+Other mods can upgrade a crate from one exact tier to another with `StorageUpgrades.upgradeInPlace(level, pos, from, to)`, for example to make their own upgrade items work on crates. The netherite crate was removed; one left in an old world turns into an obsidian crate (its first 108 slots are kept).
 
 ## Config
 

@@ -82,10 +82,10 @@ public enum VCArmorMaterial implements ArmorMaterial {
       return this.equipSound;
    }
 
-   /** 原作未设修复材料，忠实保留。 */
+   /** Repairs with its material (mithril/bronze ingots, emeralds); the original mod set none. */
    @Override
    public Ingredient getRepairIngredient() {
-      return Ingredient.EMPTY;
+      return VCRepairMaterials.forMaterial(this.name());
    }
 
    @Override

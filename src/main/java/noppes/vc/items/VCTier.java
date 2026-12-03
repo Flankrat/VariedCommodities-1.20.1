@@ -16,8 +16,8 @@ import net.minecraft.world.item.crafting.Ingredient;
  * <p>五个原版档的数值与 1.20.1 的 {@link net.minecraft.world.item.Tiers} 完全一致，
  * 一并放进来是为了让盾/枪的耐久计算（{@code material.getMaxUses()}）有统一出处。
  *
- * <p><b>修复材料为空</b>：原作没给这些材质设 {@code setRepairItem}，因此铁砧修不了。
- * 此处忠实保留；若要改，把 {@link #getRepairIngredient()} 指向对应锭即可。
+ * <p>Repair materials: the original mod set none ({@code setRepairItem}), so nothing could be repaired in an anvil.
+ * Each tier now repairs with its own material, see {@link VCRepairMaterials}.
  */
 public enum VCTier implements Tier {
    WOOD(0, 59, 2.0F, 0.0F, 15),
@@ -70,8 +70,9 @@ public enum VCTier implements Tier {
       return this.enchantmentValue;
    }
 
+   /** Repairs with its material (planks, stone, the ingot or gem...), see {@link VCRepairMaterials}. */
    @Override
    public Ingredient getRepairIngredient() {
-      return Ingredient.EMPTY;
+      return VCRepairMaterials.forMaterial(this.name());
    }
 }
