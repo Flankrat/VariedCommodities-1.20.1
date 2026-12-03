@@ -22,8 +22,9 @@ import noppes.vc.blocks.tiles.TileBook;
  * 翻页参数 {@code setupAnim(0, 0, 0, 1)} 对应原作 {@code book.render(null,0,0,1.0F,1.24F,1.0F,...)}
  * 里唯一起作用的那个 {@code ageInTicks=1.0}（1.12 与 1.20.1 的展开式一模一样）。
  *
- * <p>⚠️ <b>摆放位置没有照搬。</b>原作那串 {@code translate(-1.49F, -0.18F, 0)} 会把书扔到
- * 一格半开外（那几个数只有配合 1.12 ModelBase 的内部单位才说得通），这里改为平摊在台面中央。
+ * <p>1.2: placed the way the original did it (flipped upside down like a 1.12 model, then its
+ * {@code translate(-1.49, -0.18, 0)}), with the original's page spread {@code 1.24}, so the book
+ * lies open on the stand like in 1.12 instead of the earlier flat stand-in.
  */
 public class BookRenderer implements BlockEntityRenderer<TileBook> {
 
@@ -37,13 +38,14 @@ public class BookRenderer implements BlockEntityRenderer<TileBook> {
    public void render(TileBook tile, float partial, PoseStack pose, MultiBufferSource buffer,
                       int light, int overlay) {
       pose.pushPose();
-      pose.translate(0.5D, 0.14D, 0.5D);
+      pose.translate(0.5D, 1.5D, 0.5D);
+      pose.mulPose(Axis.ZP.rotationDegrees(180.0F));   // 1.12 models are drawn upside down
       pose.mulPose(Axis.YP.rotationDegrees(
-              -tile.getBlockState().getValue(BlockBasicRotated.ROTATION_4) * 90.0F));
-      pose.mulPose(Axis.XP.rotationDegrees(90.0F));   // 立着的书放平
-      pose.scale(0.65F, 0.65F, 0.65F);
+              90.0F * tile.getBlockState().getValue(BlockBasicRotated.ROTATION_4) - 90.0F));
+      pose.mulPose(Axis.ZP.rotationDegrees(-90.0F));
+      pose.translate(-1.49D, -0.18D, 0.0D);           // the original's offset
 
-      this.book.setupAnim(0.0F, 0.0F, 0.0F, 1.0F);
+      this.book.setupAnim(0.0F, 0.0F, 1.24F, 1.0F);   // open the pages like the original
       VertexConsumer consumer = EnchantTableRenderer.BOOK_LOCATION.buffer(buffer, RenderType::entitySolid);
       this.book.render(pose, consumer, light, overlay, 1.0F, 1.0F, 1.0F, 1.0F);
       pose.popPose();

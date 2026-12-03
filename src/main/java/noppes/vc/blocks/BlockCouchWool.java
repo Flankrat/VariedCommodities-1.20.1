@@ -22,8 +22,11 @@ public class BlockCouchWool extends BlockCouch {
    public static final BooleanProperty CORNER_LEFT = BooleanProperty.create("corner_left");
    public static final BooleanProperty CORNER_RIGHT = BooleanProperty.create("corner_right");
 
+   /** Seat surface height of the wool couch (cushioned, so higher), in blocks (1.2). */
+   public static final double SEAT_TOP = 0.5D;
+
    public BlockCouchWool(Properties props, DyeColor defaultColor) {
-      super(props, defaultColor);
+      super(props, defaultColor, SEAT_TOP);
       registerDefaultState(defaultBlockState()
               .setValue(CORNER_LEFT, false)
               .setValue(CORNER_RIGHT, false));

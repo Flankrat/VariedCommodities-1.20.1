@@ -87,16 +87,40 @@
           "texture": "#material"
         },
         "east": {
-          "texture": "#material"
+          "texture": "#material",
+          "uv": [
+            1.0,
+            0.0,
+            2.0,
+            1.0
+          ]
         },
         "west": {
-          "texture": "#material"
+          "texture": "#material",
+          "uv": [
+            14.0,
+            0.0,
+            15.0,
+            1.0
+          ]
         },
         "north": {
-          "texture": "#material"
+          "texture": "#material",
+          "uv": [
+            7.5,
+            0.0,
+            8.5,
+            1.0
+          ]
         },
         "south": {
-          "texture": "#material"
+          "texture": "#material",
+          "uv": [
+            7.5,
+            0.0,
+            8.5,
+            1.0
+          ]
         }
       }
     },
@@ -180,20 +204,20 @@
           "texture": "#tex",
           "tintindex": 0,
           "uv": [
-            7.5,
-            13.5,
             0.0,
-            0.0
+            0.0,
+            7.5,
+            13.5
           ]
         },
         "south": {
           "texture": "#tex",
           "tintindex": 0,
           "uv": [
-            15.0,
-            13.5,
             7.5,
-            0.0
+            0.0,
+            15.0,
+            13.5
           ]
         }
       }

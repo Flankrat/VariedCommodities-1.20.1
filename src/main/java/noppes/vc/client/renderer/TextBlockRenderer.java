@@ -32,10 +32,10 @@ import noppes.vc.init.VCBlocks;
 public class TextBlockRenderer implements BlockEntityRenderer<TileBigSign> {
 
    /** 大告示牌：黑字、行宽 112、最多 13 行、按 14 行的高度居中（原作 BlockBigSignRenderer）。 */
-   private static final Layout BIG_SIGN = new Layout(1.0F, 1.005F, 0.0133F * 2.0F / 3.0F,
+   private static final Layout BIG_SIGN = new Layout(1.0F, 0.87F, 0.0133F * 2.0F / 3.0F,
            112, 13, 14, 0x000000);
    /** 墓碑：白字、行宽 94、最多 14 行、按 11 行的高度居中（原作 BlockTombstoneRenderer）。 */
-   private static final Layout TOMBSTONE = new Layout(0.86F, 10.0F / 16.0F + 0.005F, 0.00665F,
+   private static final Layout TOMBSTONE = new Layout(0.86F, 0.37F, 0.00665F,
            94, 14, 11, 0xFFFFFF);
 
    private final Font font;
@@ -62,9 +62,10 @@ public class TextBlockRenderer implements BlockEntityRenderer<TileBigSign> {
 
       pose.pushPose();
       pose.translate(0.5D, layout.y(), 0.5D);
+      // 1.2: text on the front face (it was on the back) and lower, inside the frame
       pose.mulPose(Axis.YP.rotationDegrees(
-              -state.getValue(BlockBasicRotated.ROTATION_4) * 90.0F));
-      pose.translate(0.0D, 0.0D, layout.z() - 0.5D);
+              180.0F - state.getValue(BlockBasicRotated.ROTATION_4) * 90.0F));
+      pose.translate(0.0D, 0.0D, 0.5D - layout.z());
       pose.scale(layout.scale(), -layout.scale(), layout.scale());
 
       // 行数不足时整体上下居中，与原作同一个式子

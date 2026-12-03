@@ -1,19 +1,117 @@
 {
-  "variants": {
-    "rotation=0": {
-      "model": "variedcommodities:block/shelf_acacia"
+  "multipart": [
+    {
+      "apply": {
+        "model": "variedcommodities:block/shelf_acacia_board"
+      },
+      "when": {
+        "rotation": "0"
+      }
     },
-    "rotation=1": {
-      "model": "variedcommodities:block/shelf_acacia",
-      "y": 90
+    {
+      "apply": {
+        "model": "variedcommodities:block/shelf_acacia_support_left"
+      },
+      "when": {
+        "left": "false",
+        "rotation": "0"
+      }
     },
-    "rotation=2": {
-      "model": "variedcommodities:block/shelf_acacia",
-      "y": 180
+    {
+      "apply": {
+        "model": "variedcommodities:block/shelf_acacia_support_right"
+      },
+      "when": {
+        "right": "false",
+        "rotation": "0"
+      }
     },
-    "rotation=3": {
-      "model": "variedcommodities:block/shelf_acacia",
-      "y": 270
+    {
+      "apply": {
+        "model": "variedcommodities:block/shelf_acacia_board",
+        "y": 90
+      },
+      "when": {
+        "rotation": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "variedcommodities:block/shelf_acacia_support_left",
+        "y": 90
+      },
+      "when": {
+        "left": "false",
+        "rotation": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "variedcommodities:block/shelf_acacia_support_right",
+        "y": 90
+      },
+      "when": {
+        "right": "false",
+        "rotation": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "variedcommodities:block/shelf_acacia_board",
+        "y": 180
+      },
+      "when": {
+        "rotation": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "variedcommodities:block/shelf_acacia_support_left",
+        "y": 180
+      },
+      "when": {
+        "left": "false",
+        "rotation": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "variedcommodities:block/shelf_acacia_support_right",
+        "y": 180
+      },
+      "when": {
+        "right": "false",
+        "rotation": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "variedcommodities:block/shelf_acacia_board",
+        "y": 270
+      },
+      "when": {
+        "rotation": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "variedcommodities:block/shelf_acacia_support_left",
+        "y": 270
+      },
+      "when": {
+        "left": "false",
+        "rotation": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "variedcommodities:block/shelf_acacia_support_right",
+        "y": 270
+      },
+      "when": {
+        "right": "false",
+        "rotation": "3"
+      }
     }
-  }
+  ]
 }

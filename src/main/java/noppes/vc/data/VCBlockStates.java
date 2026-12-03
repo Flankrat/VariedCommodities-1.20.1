@@ -7,6 +7,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.PipeBlock;
+import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
@@ -25,6 +26,7 @@ import noppes.vc.blocks.BlockBasicRotated;
 import noppes.vc.blocks.BlockBlood;
 import noppes.vc.blocks.BlockCouch;
 import noppes.vc.blocks.BlockCouchWool;
+import noppes.vc.blocks.BlockShelf;
 import noppes.vc.blocks.VCDye;
 import noppes.vc.blocks.VCMaterial;
 import noppes.vc.blocks.VCWood;
@@ -202,6 +204,7 @@ public class VCBlockStates extends BlockStateProvider {
          doubleBlock(e.getValue(),
                  woodShell(name, "weapon_rack", planks),
                  woodShell(name + "_top", "weapon_rack_top", planks));
+         woodShell(name + "_inventory", "weapon_rack_item", planks);   // item icon (1.2)
       }
    }
 
@@ -216,7 +219,25 @@ public class VCBlockStates extends BlockStateProvider {
    private void shelves() {
       for (Map.Entry<VCWood, RegistryObject<Block>> e : VCBlocks.SHELF.entrySet()) {
          String name = path(e.getValue());
-         rotated(e.getValue(), woodShell(name, "shelf", planks(e.getKey())), 90);
+         ResourceLocation planks = planks(e.getKey());
+         // 1.2: a multipart shelf. The board is always there; each side's support bracket only when
+         // no joining shelf is on that side (BlockShelf.LEFT/RIGHT), so a row reads as one long shelf.
+         BlockModelBuilder board = woodShell(name + "_board", "shelf_board", planks);
+         BlockModelBuilder left = woodShell(name + "_support_left", "shelf_support_left", planks);
+         BlockModelBuilder right = woodShell(name + "_support_right", "shelf_support_right", planks);
+         woodShell(name, "shelf", planks);   // whole shelf, still used for the item icon
+         MultiPartBlockStateBuilder builder = getMultipartBuilder(e.getValue().get());
+         for (int rot = 0; rot < 4; rot++) {
+            int y = rot * 90;
+            builder.part().modelFile(board).rotationY(y).addModel()
+                    .condition(BlockBasicRotated.ROTATION_4, rot).end();
+            builder.part().modelFile(left).rotationY(y).addModel()
+                    .condition(BlockBasicRotated.ROTATION_4, rot)
+                    .condition(BlockShelf.LEFT, false).end();
+            builder.part().modelFile(right).rotationY(y).addModel()
+                    .condition(BlockBasicRotated.ROTATION_4, rot)
+                    .condition(BlockShelf.RIGHT, false).end();
+         }
       }
    }
 
@@ -236,11 +257,13 @@ public class VCBlockStates extends BlockStateProvider {
          ResourceLocation mat = materialTexture(e.getKey());
          doubleBlock(e.getValue(), matShell(name, "banner", mat),
                  matShell(name + "_top", "banner_top", mat));
+         matShell(name + "_inventory", "banner_item", mat);   // item icon (1.2)
       }
       for (Map.Entry<VCMaterial, RegistryObject<Block>> e : VCBlocks.WALL_BANNER.entrySet()) {
          String name = path(e.getValue());
-         rotated(e.getValue(), matShell(name, "wall_banner", materialTexture(e.getKey())),
-                 90, VCDye.COLOR);
+         ResourceLocation wallMat = materialTexture(e.getKey());
+         rotated(e.getValue(), matShell(name, "wall_banner", wallMat), 90, VCDye.COLOR);
+         matShell(name + "_inventory", "wall_banner_item", wallMat);   // item icon (1.2)
       }
    }
 
@@ -250,16 +273,18 @@ public class VCBlockStates extends BlockStateProvider {
          ResourceLocation mat = materialTexture(e.getKey());
          doubleBlock(e.getValue(), matShell(name, "tall_lamp", mat),
                  matShell(name + "_top", "tall_lamp_top", mat));
+         matShell(name + "_inventory", "tall_lamp_item", mat);   // item icon (1.2)
       }
    }
 
    // ── 蜡烛 / 台灯 / 篝火 ───────────────────────────────────────────────
 
    private void lightables() {
-      attachable(VCBlocks.CANDLE, "candle");
-      attachable(VCBlocks.CANDLE_UNLIT, "candle");
-      attachable(VCBlocks.LAMP, "lamp");
-      attachable(VCBlocks.LAMP_UNLIT, "lamp");
+      // 1.2: wall candles are turned an extra 180 so they face out from the wall
+      attachable(VCBlocks.CANDLE, "candle", 180);
+      attachable(VCBlocks.CANDLE_UNLIT, "candle", 180);
+      attachable(VCBlocks.LAMP, "lamp", 0);
+      attachable(VCBlocks.LAMP_UNLIT, "lamp", 0);
       ResourceLocation cobble = new ResourceLocation("minecraft", "block/cobblestone");
       for (RegistryObject<Block> block : java.util.List.of(VCBlocks.CAMPFIRE, VCBlocks.CAMPFIRE_UNLIT)) {
          String name = path(block);
@@ -271,20 +296,22 @@ public class VCBlockStates extends BlockStateProvider {
    }
 
    /** 蜡烛与台灯：三种安装面各一个形状（地面/贴墙/吊顶），朝向走 8 档。 */
-   private void attachable(RegistryObject<Block> block, String shape) {
+   private void attachable(RegistryObject<Block> block, String shape, int wallExtra) {
       String name = path(block);
       ResourceLocation particle = modLoc("block/model/" + shape);
       BlockModelBuilder floor = shell(name, shape, particle);
       BlockModelBuilder wall = shell(name + "_wall", shape + "_wall", particle);
       BlockModelBuilder ceiling = shell(name + "_ceiling", shape + "_ceiling", particle);
       getVariantBuilder(block.get()).forAllStates(state -> {
+         boolean onWall = state.getValue(BlockBasicLightable.FACE) == AttachFace.WALL;
          ModelFile model = switch (state.getValue(BlockBasicLightable.FACE)) {
             case WALL -> wall;
             case CEILING -> ceiling;
             default -> floor;
          };
+         int y = state.getValue(BlockBasicRotated.ROTATION_8) * 45 % 360 / 90 * 90;
          return ConfiguredModel.builder().modelFile(model)
-                 .rotationY(state.getValue(BlockBasicRotated.ROTATION_8) * 45 % 360 / 90 * 90)
+                 .rotationY((y + (onWall ? wallExtra : 0)) % 360)
                  .build();
       });
    }

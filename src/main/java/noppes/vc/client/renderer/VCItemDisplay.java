@@ -55,8 +55,7 @@ public final class VCItemDisplay {
     */
    public static void flat(ItemRenderer renderer, ItemStack stack, float size, PoseStack pose,
                            MultiBufferSource buffer, int light, int overlay, Level level, int seed) {
-      float scale = size / 0.5F;            // FIXED 变换本身把物品缩到半格
-      pose.scale(scale, scale, scale);
+      pose.scale(size, size, size);         // 1.2: size as given (it was doubled before)
       renderer.renderStatic(stack, ItemDisplayContext.FIXED, light, overlay, pose, buffer, level, seed);
    }
 }

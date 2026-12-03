@@ -160,7 +160,7 @@ public final class VCBlocks {
            () -> new BlockCampfire(VCBlockProps.stoneLight(false), false, () -> VCBlocks.CAMPFIRE.get()));
 
    public static final Map<VCWood, RegistryObject<Block>> CHAIR =
-           woodFamily("chair", () -> new BlockSeat(VCBlockProps.wood(), BlockSeat.CHAIR));
+           woodFamily("chair", () -> new BlockSeat(VCBlockProps.wood(), BlockSeat.CHAIR, BlockSeat.SEAT_TOP));
 
    /** 羊毛沙发：左右拼接 + 转角拼接 + 可染色 + 能坐。 */
    public static final Map<VCWood, RegistryObject<Block>> COUCH_WOOL =
@@ -218,7 +218,7 @@ public final class VCBlocks {
            numberedFamily("placeholder", 16, () -> new Block(VCBlockProps.placeholder()));
 
    public static final Map<VCWood, RegistryObject<Block>> STOOL =
-           woodFamily("stool", () -> new BlockSeat(VCBlockProps.wood(), BlockSeat.STOOL));
+           woodFamily("stool", () -> new BlockSeat(VCBlockProps.wood(), BlockSeat.STOOL, BlockSeat.SEAT_TOP));
 
    public static final Map<VCWood, RegistryObject<Block>> TABLE =
            woodFamily("table", () -> new BlockTable(VCBlockProps.wood()));

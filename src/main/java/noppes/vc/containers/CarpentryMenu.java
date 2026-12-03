@@ -12,11 +12,11 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.inventory.ResultContainer;
-import net.minecraft.world.inventory.ResultSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.inventory.TransientCraftingContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import noppes.vc.blocks.BlockCarpentryBench;
@@ -65,7 +65,7 @@ public class CarpentryMenu extends AbstractContainerMenu {
       this.access = access;
       this.player = inventory.player;
 
-      addSlot(new ResultSlot(inventory.player, this.craftSlots, this.resultSlots, 0, 133, 41));
+      addSlot(new CarpentryResultSlot(inventory.player, this.craftSlots, this.resultSlots, 0, 133, 41));
       for (int y = 0; y < GRID; y++) {
          for (int x = 0; x < GRID; x++) {
             addSlot(new Slot(this.craftSlots, x + y * GRID, 17 + x * 18, 14 + y * 18));
@@ -92,11 +92,7 @@ public class CarpentryMenu extends AbstractContainerMenu {
       }
       ItemStack result = ItemStack.EMPTY;
       // 先 4×4 专用池，再回退原版工作台配方——木工台是万能台，见类注释
-      Optional<? extends Recipe<CraftingContainer>> recipe = level.getRecipeManager()
-              .getRecipeFor(VCRecipes.CARPENTRY_TYPE.get(), this.craftSlots, level);
-      if (recipe.isEmpty()) {
-         recipe = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, this.craftSlots, level);
-      }
+      Optional<? extends Recipe<CraftingContainer>> recipe = findRecipe(level, this.craftSlots);
       // 三参重载会按 doLimitedCrafting 游戏规则判定玩家是否已解锁该配方，与原版工作台一致
       if (recipe.isPresent() && this.resultSlots.setRecipeUsed(level, serverPlayer, recipe.get())) {
          result = recipe.get().assemble(this.craftSlots, level.registryAccess());
@@ -178,5 +174,18 @@ public class CarpentryMenu extends AbstractContainerMenu {
    @Override
    public boolean canTakeItemForPickAll(ItemStack stack, Slot slot) {
       return slot.container != this.resultSlots && super.canTakeItemForPickAll(stack, slot);
+   }
+
+   /**
+    * The recipe in the grid: the 4x4 carpentry recipes first, then vanilla crafting table recipes (1.2).
+    * Shared with {@link CarpentryResultSlot}, so taking the result uses the same recipe's leftovers.
+    */
+   static Optional<? extends Recipe<CraftingContainer>> findRecipe(Level level, CraftingContainer grid) {
+      RecipeManager recipes = level.getRecipeManager();
+      Optional<? extends Recipe<CraftingContainer>> recipe = recipes.getRecipeFor(VCRecipes.CARPENTRY_TYPE.get(), grid, level);
+      if (recipe.isEmpty()) {
+         recipe = recipes.getRecipeFor(RecipeType.CRAFTING, grid, level);
+      }
+      return recipe;
    }
 }

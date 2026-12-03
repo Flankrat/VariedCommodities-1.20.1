@@ -27,11 +27,21 @@ public class BlockSeat extends BlockBasicRotated {
    /** 凳子：原作 AABB_NORMAL，比椅子高一点。 */
    public static final VoxelShape STOOL = Block.box(1.6D, 0.0D, 1.6D, 14.4D, 9.6D, 14.4D);
 
-   private final VoxelShape shape;
+   /** Seat surface height of chairs and stools, in blocks (1.2). */
+   public static final double SEAT_TOP = 0.58D;
 
-   public BlockSeat(Properties props, VoxelShape shape) {
+   private final VoxelShape shape;
+   /** How high the seat surface is; the chair mount puts the rider there (1.2). */
+   private final double seatHeight;
+
+   public BlockSeat(Properties props, VoxelShape shape, double seatHeight) {
       super(props);
       this.shape = shape;
+      this.seatHeight = seatHeight;
+   }
+
+   public double seatHeight() {
+      return this.seatHeight;
    }
 
    @Override

@@ -1,0 +1,275 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "from": [
+        3.8,
+        13.8,
+        13.5
+      ],
+      "to": [
+        5.8,
+        15.9,
+        15.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#material"
+        },
+        "down": {
+          "texture": "#material"
+        },
+        "east": {
+          "texture": "#material"
+        },
+        "west": {
+          "texture": "#material"
+        },
+        "north": {
+          "texture": "#material"
+        },
+        "south": {
+          "texture": "#material"
+        }
+      }
+    },
+    {
+      "from": [
+        -3.2,
+        12.75,
+        13.0
+      ],
+      "to": [
+        12.8,
+        14.85,
+        16.0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#material",
+          "uv": [
+            16.0,
+            16.0,
+            -0.0,
+            13.0
+          ]
+        },
+        "down": {
+          "texture": "#material",
+          "uv": [
+            16.0,
+            0.0,
+            -0.0,
+            3.0
+          ]
+        },
+        "east": {
+          "texture": "#material"
+        },
+        "west": {
+          "texture": "#material"
+        },
+        "north": {
+          "texture": "#material",
+          "uv": [
+            0.0,
+            1.15,
+            16.0,
+            3.25
+          ]
+        },
+        "south": {
+          "texture": "#material",
+          "uv": [
+            -0.0,
+            1.15,
+            16.0,
+            3.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.3,
+        15.9,
+        14.0
+      ],
+      "to": [
+        5.3,
+        16.6,
+        15.0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#material"
+        },
+        "down": {
+          "texture": "#material"
+        },
+        "east": {
+          "texture": "#material",
+          "uv": [
+            1.0,
+            0.0,
+            2.0,
+            1.0
+          ]
+        },
+        "west": {
+          "texture": "#material",
+          "uv": [
+            14.0,
+            0.0,
+            15.0,
+            1.0
+          ]
+        },
+        "north": {
+          "texture": "#material",
+          "uv": [
+            7.5,
+            0.0,
+            8.5,
+            1.0
+          ]
+        },
+        "south": {
+          "texture": "#material",
+          "uv": [
+            7.5,
+            0.0,
+            8.5,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        10.8,
+        13.45,
+        12.0
+      ],
+      "to": [
+        11.8,
+        14.15,
+        13.0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#material"
+        },
+        "down": {
+          "texture": "#material"
+        },
+        "east": {
+          "texture": "#material"
+        },
+        "west": {
+          "texture": "#material"
+        },
+        "north": {
+          "texture": "#material"
+        },
+        "south": {
+          "texture": "#material"
+        }
+      }
+    },
+    {
+      "from": [
+        -2.2,
+        13.45,
+        12.0
+      ],
+      "to": [
+        -1.2,
+        14.15,
+        13.0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#material",
+          "uv": [
+            14.8,
+            13.0,
+            13.8,
+            12.0
+          ]
+        },
+        "down": {
+          "texture": "#material",
+          "uv": [
+            14.8,
+            3.0,
+            13.8,
+            4.0
+          ]
+        },
+        "east": {
+          "texture": "#material"
+        },
+        "west": {
+          "texture": "#material"
+        },
+        "north": {
+          "texture": "#material",
+          "uv": [
+            1.2,
+            1.85,
+            2.2,
+            2.55
+          ]
+        },
+        "south": {
+          "texture": "#material",
+          "uv": [
+            13.8,
+            1.85,
+            14.8,
+            2.55
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -2.7,
+        -4.4,
+        12.5
+      ],
+      "to": [
+        12.3,
+        14.5,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tex",
+          "tintindex": 0,
+          "uv": [
+            0.0,
+            0.0,
+            7.5,
+            13.5
+          ]
+        },
+        "south": {
+          "texture": "#tex",
+          "tintindex": 0,
+          "uv": [
+            7.5,
+            0.0,
+            15.0,
+            13.5
+          ]
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "tex": "variedcommodities:block/model/banner_flag"
+  }
+}

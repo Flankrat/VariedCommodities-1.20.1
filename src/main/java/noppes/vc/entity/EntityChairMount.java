@@ -9,6 +9,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
+import noppes.vc.blocks.BlockSeat;
 import noppes.vc.init.VCEntities;
 
 /**
@@ -41,10 +42,15 @@ public class EntityChairMount extends Entity {
    protected void addAdditionalSaveData(CompoundTag tag) {
    }
 
-   /** 乘客相对坐骑的抬升量，沿用原作 getMountedYOffset。 */
+   /**
+    * 乘客相对坐骑的抬升量。1.2: taken from the seat block's own seat height, so the rider sits on
+    * the seat surface (couches are lower than chairs); 0.275 is the rider's own offset.
+    */
    @Override
    public double getPassengersRidingOffset() {
-      return 0.5D;
+      double seat = this.level().getBlockState(this.blockPosition()).getBlock() instanceof BlockSeat seatBlock
+              ? seatBlock.seatHeight() : BlockSeat.SEAT_TOP;
+      return seat - 0.275D;
    }
 
    @Override

@@ -106,10 +106,11 @@ public class EntityProjectile extends ThrowableProjectile {
                               LivingEntity thrower, ItemStack display) {
       super(type, thrower, level);
       setItemDisplay(display);
+      // 1.2: face where the thrower looks first, so the projectile flies that way from the start
+      moveTo(getX(), getY(), getZ(), thrower.getYRot(), thrower.getXRot());
       // 原作把出生点往身后挪一点，免得贴脸生成
-      double yaw = getYRot() * Mth.DEG_TO_RAD;
-      setPos(getX() - Mth.cos((float) yaw) * 0.1D, getY() - 0.1D,
-              getZ() - Mth.sin((float) yaw) * 0.1D);
+      float yaw = getYRot() * Mth.DEG_TO_RAD;
+      setPos(getX() - Mth.cos(yaw) * 0.1D, getY(), getZ() - Mth.sin(yaw) * 0.1D);
    }
 
    @Override
