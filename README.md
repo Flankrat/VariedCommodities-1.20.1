@@ -6,7 +6,7 @@ The original mod stopped at 1.12.2 and its source code was never published, so t
 
 All the credit for the mod itself — the ideas, textures, models and sounds — goes to Noppes. The original mod page is [kodevelopment.nl](http://www.kodevelopment.nl/minecraft/varied-commodities).
 
-**About this fork:** this is Flankrat's fork of [muxi114514's port](https://github.com/muxi114514/VariedCommodities-1.20.1), kept as its own version (`1.2-fork.N`) so changes don't have to wait on upstream. It's based on the released 1.2 (the upstream repo's source is older than that release, so the first commit here brings it up to 1.2, checked against the released jar's bytecode). Everything below that isn't in the original is listed under *What's different* and *New*; muxi is welcome to take any of it upstream.
+**About this version:** this continues [muxi114514's port](https://github.com/muxi114514/VariedCommodities-1.20.1) from its released 1.2 (the upstream repo's source is older than that release, so the first commit here brings it up to 1.2, checked against the released jar's bytecode). Versions go on from there, starting at 1.3.0. Everything that isn't in the original is listed under *What's different* and *New*; muxi is welcome to take any of it upstream.
 
 ## What's in it
 

@@ -8,7 +8,7 @@ modId="variedcommodities"
 version="${mod_version}"
 displayName="VariedCommodities"
 displayURL="http://www.kodevelopment.nl/minecraft/varied-commodities"
-authors="Noppes, ported by MX, fork by Flankrat"
+authors="Noppes, ported by MX, continued by Flankrat"
 credits="Original mod by Noppes (kodevelopment.nl). Licensed under Creative Commons Attribution-NonCommercial 3.0 Unported (CC BY-NC 3.0). This is a faithful, non-commercial port to Minecraft 1.20.1."
 description='''Varied blocks and items with different functionalities. A faithful 1.20.1 port of Noppes' Varied Commodities (1.12.2), licensed CC BY-NC 3.0.'''
 
