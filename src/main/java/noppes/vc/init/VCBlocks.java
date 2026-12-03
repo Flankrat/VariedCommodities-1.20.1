@@ -15,6 +15,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HalfTransparentBlock;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -180,23 +181,41 @@ public final class VCBlocks {
     * 升级板条箱（本项目原创扩展，1.12 没有，不计入 REGISTRY_EXPANDED 契约）：不分木材，容量见 {@link StorageTier}。
     * 下界合金档对齐原版下界合金块：抗爆 1200、物品掉进岩浆不烧。
     */
+   public static final RegistryObject<Block> CRATE_COPPER = reg("crate_copper",
+           () -> new BlockCrate(VCBlockProps.metalCrate(MapColor.COLOR_ORANGE, SoundType.COPPER, 10.0F),
+                   StorageTier.COPPER));
    public static final RegistryObject<Block> CRATE_IRON = reg("crate_iron",
            () -> new BlockCrate(VCBlockProps.metalCrate(MapColor.METAL, SoundType.METAL, 10.0F),
                    StorageTier.IRON));
+   public static final RegistryObject<Block> CRATE_GOLD = reg("crate_gold",
+           () -> new BlockCrate(VCBlockProps.metalCrate(MapColor.GOLD, SoundType.METAL, 10.0F),
+                   StorageTier.GOLD));
    public static final RegistryObject<Block> CRATE_DIAMOND = reg("crate_diamond",
            () -> new BlockCrate(VCBlockProps.metalCrate(MapColor.DIAMOND, SoundType.METAL, 10.0F),
                    StorageTier.DIAMOND));
-   public static final RegistryObject<Block> CRATE_NETHERITE = reg("crate_netherite",
-           () -> new BlockCrate(VCBlockProps.metalCrate(MapColor.COLOR_BLACK, SoundType.NETHERITE_BLOCK, 1200.0F),
-                   StorageTier.NETHERITE),
-           () -> new Item.Properties().fireResistant());
+   // Crystal: glass frame (cutout model), glass sound, same strength as the metal crates.
+   public static final RegistryObject<Block> CRATE_CRYSTAL = reg("crate_crystal",
+           () -> new BlockCrate(VCBlockProps.metalCrate(MapColor.NONE, SoundType.GLASS, 10.0F),
+                   StorageTier.CRYSTAL));
+   // Obsidian: blast resistance 1200 like vanilla obsidian, so explosions can't break it open.
+   public static final RegistryObject<Block> CRATE_OBSIDIAN = reg("crate_obsidian",
+           () -> new BlockCrate(VCBlockProps.metalCrate(MapColor.COLOR_BLACK, SoundType.STONE, 1200.0F),
+                   StorageTier.OBSIDIAN));
+   // Dirt: one slot, as soft as dirt. Not an upgrade target; a pack hands it out as a reward.
+   public static final RegistryObject<Block> CRATE_DIRT = reg("crate_dirt",
+           () -> new BlockCrate(BlockBehaviour.Properties.of().mapColor(MapColor.DIRT)
+                   .strength(0.5F).sound(SoundType.GRAVEL).noOcclusion(), StorageTier.DIRT));
 
    /** 档位 → 升级板条箱。木质档就是上面六种木材的 CRATE，不在此表；EnumMap 保证按档位从低到高遍历。 */
    public static final Map<StorageTier, RegistryObject<Block>> UPGRADED_CRATE =
            Collections.unmodifiableMap(new EnumMap<>(Map.of(
+                   StorageTier.COPPER, CRATE_COPPER,
                    StorageTier.IRON, CRATE_IRON,
+                   StorageTier.GOLD, CRATE_GOLD,
                    StorageTier.DIAMOND, CRATE_DIAMOND,
-                   StorageTier.NETHERITE, CRATE_NETHERITE)));
+                   StorageTier.CRYSTAL, CRATE_CRYSTAL,
+                   StorageTier.OBSIDIAN, CRATE_OBSIDIAN,
+                   StorageTier.DIRT, CRATE_DIRT)));
 
    /** 木桶：与箱子相同，只是旋转细分 8 档。 */
    public static final Map<VCWood, RegistryObject<Block>> BARREL =

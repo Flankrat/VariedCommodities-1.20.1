@@ -1,7 +1,7 @@
 {
   "parent": "variedcommodities:block/shape/crate",
   "textures": {
-    "particle": "minecraft:block/diamond_block",
-    "planks": "minecraft:block/diamond_block"
+    "particle": "variedcommodities:block/crate/diamond",
+    "planks": "variedcommodities:block/crate/diamond"
   }
 }

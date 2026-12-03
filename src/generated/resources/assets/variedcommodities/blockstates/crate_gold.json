@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "rotation=0": {
+      "model": "variedcommodities:block/crate_gold"
+    },
+    "rotation=1": {
+      "model": "variedcommodities:block/crate_gold",
+      "y": 90
+    },
+    "rotation=2": {
+      "model": "variedcommodities:block/crate_gold",
+      "y": 180
+    },
+    "rotation=3": {
+      "model": "variedcommodities:block/crate_gold",
+      "y": 270
+    }
+  }
+}

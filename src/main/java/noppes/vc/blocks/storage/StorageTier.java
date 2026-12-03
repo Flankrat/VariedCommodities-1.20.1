@@ -26,9 +26,18 @@ import net.minecraftforge.common.Tags;
  */
 public enum StorageTier implements StringRepresentable {
    WOOD(9, 6, null, null),
+   // Copper, gold, crystal and obsidian match the chest tiers of Iron Chests, so its upgrade
+   // items can map one to one onto crates (see upgradeInPlace in StorageUpgrades).
+   COPPER(9, 7, Tags.Items.STORAGE_BLOCKS_COPPER, Items.COPPER_BLOCK),
    IRON(9, 9, Tags.Items.STORAGE_BLOCKS_IRON, Items.IRON_BLOCK),
+   GOLD(11, 9, Tags.Items.STORAGE_BLOCKS_GOLD, Items.GOLD_BLOCK),
    DIAMOND(12, 9, Tags.Items.STORAGE_BLOCKS_DIAMOND, Items.DIAMOND_BLOCK),
-   NETHERITE(15, 9, Tags.Items.INGOTS_NETHERITE, Items.NETHERITE_INGOT);
+   // Crystal and obsidian are two side-by-side end tiers (same size as diamond), like the chests:
+   // crystal is see-through glass, obsidian is blast-proof.
+   CRYSTAL(12, 9, Tags.Items.GLASS_COLORLESS, Items.GLASS),
+   OBSIDIAN(12, 9, Tags.Items.OBSIDIAN, Items.OBSIDIAN),
+   // The one-slot joke crate. No upgrade material: it is never an upgrade target, only a gift.
+   DIRT(1, 1, null, null);
 
    private static final StorageTier[] VALUES = values();
 
@@ -80,7 +89,8 @@ public enum StorageTier implements StringRepresentable {
 
    /** 比本档更高、可作为升级目标的档位，按从低到高排列。 */
    public List<StorageTier> higher() {
-      return Arrays.stream(VALUES).filter(tier -> tier.isAbove(this)).toList();
+      // tiers without a material (wood, dirt) can't be upgraded to, so they are left out
+      return Arrays.stream(VALUES).filter(tier -> tier.material != null && tier.isAbove(this)).toList();
    }
 
    @Override

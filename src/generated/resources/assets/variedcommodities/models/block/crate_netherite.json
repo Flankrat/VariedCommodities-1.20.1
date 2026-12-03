@@ -1,7 +1,0 @@
-{
-  "parent": "variedcommodities:block/shape/crate",
-  "textures": {
-    "particle": "minecraft:block/netherite_block",
-    "planks": "minecraft:block/netherite_block"
-  }
-}

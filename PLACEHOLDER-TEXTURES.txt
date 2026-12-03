@@ -1,0 +1,9 @@
+# Textures Claude made as placeholders (placeholder_stamp.py marker in the top-left corner).
+# Paths are relative to src/main/resources. An artist should redo each one.
+# Upgraded crates: the vanilla block at 64x64 with enchanting-table glyphs on the frame beams.
+assets/variedcommodities/textures/block/crate/copper.png
+assets/variedcommodities/textures/block/crate/iron.png
+assets/variedcommodities/textures/block/crate/gold.png
+assets/variedcommodities/textures/block/crate/diamond.png
+assets/variedcommodities/textures/block/crate/crystal.png
+assets/variedcommodities/textures/block/crate/obsidian.png

@@ -85,6 +85,32 @@ public final class StorageUpgrades {
    }
 
    /**
+    * Upgrades the crate at {@code pos} from exactly tier {@code from} to tier {@code to}, keeping its
+    * contents and facing. This is the hook for other mods' upgrade items (for example a modpack's
+    * tweaks mod letting Iron Chests' chest upgrades work on crates). It ignores the material-upgrade
+    * config and takes no items: the caller uses up its own item. Server side only.
+    *
+    * @return true if the crate was upgraded; false (nothing changed) if the block isn't a crate of
+    *         tier {@code from}, or {@code to} has no crate block
+    */
+   public static boolean upgradeInPlace(Level level, BlockPos pos, StorageTier from, StorageTier to) {
+      if (level.isClientSide) {
+         return false;
+      }
+      BlockState state = level.getBlockState(pos);
+      RegistryObject<Block> targetBlock = VCBlocks.UPGRADED_CRATE.get(to);
+      // the crate must be exactly the "from" tier, like Iron Chests' own upgrade items require
+      if (!(state.getBlock() instanceof BlockCrate crate) || crate.tier() != from || targetBlock == null
+              || !(level.getBlockEntity(pos) instanceof TileCrate tile)) {
+         return false;
+      }
+      replace(level, pos, state, crate, targetBlock.get(), tile);
+      level.playSound(null, pos, SoundEvents.SMITHING_TABLE_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
+      level.gameEvent(null, GameEvent.BLOCK_CHANGE, pos);
+      return true;
+   }
+
+   /**
     * 顺序不能乱：先摘空旧箱子再换方块，此时 {@code onRemove} 拿到的是空箱子，不会把东西撒一地；
     * 换完再写回新方块实体。朝向原样带过去。
     */

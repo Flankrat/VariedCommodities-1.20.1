@@ -50,9 +50,14 @@ public class VCBlockTags extends BlockTagsProvider {
                       VCBlocks.BIG_SIGN.get(), VCBlocks.BOOK.get(),
                       VCBlocks.CARPENTRY_BENCH.get());
 
+      tag(BlockTags.MINEABLE_WITH_SHOVEL)
+              .add(VCBlocks.CRATE_DIRT.get());
+
       tag(BlockTags.MINEABLE_WITH_PICKAXE)
               .add(blocks(VCBlocks.PLACEHOLDER))
-              .add(blocks(VCBlocks.UPGRADED_CRATE.values()))
+              // every upgraded crate except the dirt one, which is dug with a shovel (below)
+              .add(blocks(VCBlocks.UPGRADED_CRATE.values().stream()
+                      .filter(block -> block != VCBlocks.CRATE_DIRT).toList()))
               .add(blocks(VCBlocks.PEDESTAL.values()))
               .add(blocks(VCBlocks.BANNER.values()))
               .add(blocks(VCBlocks.WALL_BANNER.values()))

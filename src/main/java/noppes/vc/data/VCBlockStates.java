@@ -191,7 +191,12 @@ public class VCBlockStates extends BlockStateProvider {
       // 升级板条箱与木箱同一个形状：形状里所有面共用 #planks 键，换成原版金属块贴图即可，几何一行不改
       for (Map.Entry<StorageTier, RegistryObject<Block>> e : VCBlocks.UPGRADED_CRATE.entrySet()) {
          String name = path(e.getValue());
-         rotated(e.getValue(), woodShell(name, "crate", crateTexture(e.getKey())), 90);
+         BlockModelBuilder model = woodShell(name, "crate", crateTexture(e.getKey()));
+         if (e.getKey() == StorageTier.CRYSTAL) {
+            // the glass texture has see-through pixels; the default (solid) render type draws them black
+            model.renderType("cutout");
+         }
+         rotated(e.getValue(), model, 90);
       }
    }
 
@@ -504,15 +509,17 @@ public class VCBlockStates extends BlockStateProvider {
       return new ResourceLocation("minecraft", "block/" + texture);
    }
 
-   /** 升级板条箱的贴图：直接用原版对应金属块，不画新图。 */
+   /**
+    * Upgraded crate textures: the vanilla block of that material at 64x64 with a ring of enchanting
+    * table glyphs on the frame (textures/block/crate/&lt;tier&gt;.png, placeholders for an artist).
+    * The dirt crate isn't an upgrade, so it keeps plain vanilla dirt.
+    */
    private static ResourceLocation crateTexture(StorageTier tier) {
-      String texture = switch (tier) {
+      return switch (tier) {
          case WOOD -> throw new IllegalArgumentException("木质档按木材取贴图，不走这里");
-         case IRON -> "iron_block";
-         case DIAMOND -> "diamond_block";
-         case NETHERITE -> "netherite_block";
+         case DIRT -> new ResourceLocation("minecraft", "block/dirt");
+         default -> new ResourceLocation(VariedCommodities.MODID, "block/crate/" + tier.getSerializedName());
       };
-      return new ResourceLocation("minecraft", "block/" + texture);
    }
 
    private static String path(RegistryObject<Block> block) {

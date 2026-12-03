@@ -1,0 +1,7 @@
+{
+  "parent": "variedcommodities:block/shape/crate",
+  "textures": {
+    "particle": "minecraft:block/dirt",
+    "planks": "minecraft:block/dirt"
+  }
+}

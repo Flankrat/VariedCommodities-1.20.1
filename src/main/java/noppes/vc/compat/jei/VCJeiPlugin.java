@@ -75,6 +75,9 @@ public class VCJeiPlugin implements IModPlugin {
       List<Component> lines = new ArrayList<>();
       lines.add(Component.translatable("variedcommodities.jei.crate_upgrade"));
       VCBlocks.UPGRADED_CRATE.forEach((tier, block) -> {
+         if (tier.material() == null) {
+            return; // the dirt crate has no upgrade material, so it isn't part of this page
+         }
          crates.add(new ItemStack(block.get()));
          lines.add(Component.translatable("variedcommodities.jei.crate_tier",
                  block.get().getName(), tier.size(), VCConfig.crateUpgradeCost(tier),

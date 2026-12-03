@@ -1,0 +1,7 @@
+{
+  "parent": "variedcommodities:block/shape/crate",
+  "textures": {
+    "particle": "variedcommodities:block/crate/copper",
+    "planks": "variedcommodities:block/crate/copper"
+  }
+}

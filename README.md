@@ -35,11 +35,18 @@ This one isn't from the original mod. You can upgrade a crate in place and keep 
 | Tier | Slots | Material |
 |---|---|---|
 | Wooden crate | 54 | – |
+| Copper crate | 63 | Copper Block |
 | Iron crate | 81 | Iron Block |
+| Gold crate | 99 | Gold Block |
 | Diamond crate | 108 | Diamond Block |
-| Netherite crate | 135 | Netherite Ingot |
+| Crystal crate | 108 | Glass |
+| Obsidian crate | 108 | Obsidian |
 
-Sneak and right-click a crate while holding the material. You can skip tiers (wood straight to netherite is fine), but you can't go back down. By default it costs 4 of the material, and you can change that in the config. The netherite crate is blast proof and doesn't burn in lava, just like other netherite stuff. Barrels can't be upgraded.
+Sneak and right-click a crate while holding the material. You can skip tiers (wood straight to diamond is fine), but you can't go back down. By default it costs 4 of the material, and you can change that in the config. The tiers line up with the chests of Iron Chests: crystal and obsidian are two end tiers the size of diamond, crystal is see-through glass and the obsidian crate is blast proof. Upgraded crates have enchanting-table glyphs around their frame. Barrels can't be upgraded.
+
+There's also a one-slot **dirt crate**. It has no recipe and isn't an upgrade, so a modpack can hand it out as a joke reward.
+
+Other mods can upgrade a crate from one exact tier to another with `StorageUpgrades.upgradeInPlace(level, pos, from, to)`, for example to make another mod's upgrade items work on crates. The netherite crate was removed; one left in an old world turns into an obsidian crate (its first 108 slots are kept).
 
 ## Config
 
