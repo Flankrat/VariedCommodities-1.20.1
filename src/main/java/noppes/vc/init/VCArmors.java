@@ -12,6 +12,7 @@ import net.minecraftforge.registries.RegistryObject;
 import noppes.vc.items.ItemArmorBasic;
 import noppes.vc.items.ItemArmorBasicColorable;
 import noppes.vc.items.ItemArmorSkirt;
+import noppes.vc.items.ItemArmorSkirtColorable;
 import noppes.vc.items.VCArmorMaterial;
 
 import static noppes.vc.items.VCItemProps.single;
@@ -95,7 +96,7 @@ public final class VCArmors {
    public static final RegistryObject<Item> NINJA_CHEST = armor("ninja_chest", ArmorMaterials.IRON, Type.CHESTPLATE, "ninja");
    public static final RegistryObject<Item> NINJA_LEGS = armor("ninja_legs", ArmorMaterials.IRON, Type.LEGGINGS, "ninja");
    public static final RegistryObject<Item> CHAIN_SKIRT = skirt("chain_skirt", ArmorMaterials.CHAIN, "chainmail_layer");
-   public static final RegistryObject<Item> LEATHER_SKIRT = skirt("leather_skirt", ArmorMaterials.LEATHER, "leather_layer");
+   public static final RegistryObject<Item> LEATHER_SKIRT = colorableSkirt("leather_skirt", ArmorMaterials.LEATHER, "leather_layer");
    public static final RegistryObject<Item> GOLDEN_SKIRT = skirt("golden_skirt", ArmorMaterials.GOLD, "gold_layer");
    public static final RegistryObject<Item> IRON_SKIRT = skirt("iron_skirt", ArmorMaterials.IRON, "iron_layer");
    public static final RegistryObject<Item> DIAMOND_SKIRT = skirt("diamond_skirt", ArmorMaterials.DIAMOND, "diamond_layer");
@@ -129,6 +130,14 @@ public final class VCArmors {
 
    private static RegistryObject<Item> skirt(String name, ArmorMaterial material, String texture) {
       return VCItems.register(name, () -> new ItemArmorSkirt(material, texture, single()), ORDER);
+   }
+
+   /**
+    * Leather skirt: dyeable, so the grey vanilla leather_layer_2 texture is tinted
+    * leather brown (or the dye colour) like it was in 1.12.
+    */
+   private static RegistryObject<Item> colorableSkirt(String name, ArmorMaterial material, String texture) {
+      return VCItems.register(name, () -> new ItemArmorSkirtColorable(material, texture, single()), ORDER);
    }
 
    /** 带命名空间的重载：少数裙甲引用原版贴图（原作传 "minecraft"）。 */
