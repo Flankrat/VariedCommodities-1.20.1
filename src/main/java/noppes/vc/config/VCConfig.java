@@ -36,6 +36,10 @@ public final class VCConfig {
       public final ForgeConfigSpec.IntValue musketDamage;
       public final ForgeConfigSpec.IntValue musketKnockback;
       public final ForgeConfigSpec.DoubleValue holyHandGrenadeStrength;
+      public final ForgeConfigSpec.BooleanValue staffUsesXatMana;
+      public final ForgeConfigSpec.DoubleValue staffXatManaCost;
+      public final ForgeConfigSpec.DoubleValue wizardSetSpellCost;
+      public final ForgeConfigSpec.DoubleValue wizardSetCooldown;
       public final ForgeConfigSpec.BooleanValue crateUpgrades;
       public final ForgeConfigSpec.BooleanValue ironChestsUpgrades;
       /** 升级到各档所需的材料数；木质档不是升级目标，不在表中。 */
@@ -63,6 +67,22 @@ public final class VCConfig {
                  .defineInRange("musketKnockback", 0, 0, 100);
          this.holyHandGrenadeStrength = b.comment("Holy Hand Grenade Explosion Strength")
                  .defineInRange("holyHandGrenadeStrength", 10.0D, 0.0D, 100.0D);
+         b.pop();
+
+         b.comment("Magic (additions of this port): links to Trinkets and Baubles (XAT) mana",
+                         "and Electroblob's Wizardry. Each part only does something when that mod is installed.")
+                 .push("magic");
+         this.staffUsesXatMana = b.comment("With Trinkets and Baubles (XAT) installed, staffs pay for each shot from the",
+                         "player's XAT mana bar (like Electroblob's Wizardry wands in this pack) instead of",
+                         "using up a Mana item. Without XAT, staffs always use Mana items.")
+                 .define("staffUsesXatMana", true);
+         this.staffXatManaCost = b.comment("XAT mana a staff shot costs.")
+                 .defineInRange("staffXatManaCost", 10.0D, 0.0D, 10000.0D);
+         this.wizardSetSpellCost = b.comment("With Electroblob's Wizardry installed, wearing the whole wizard set (hat, robe and",
+                         "pants) makes every spell this much cheaper (0.05 = 5%), whatever its element.")
+                 .defineInRange("wizardSetSpellCostReduction", 0.05D, 0.0D, 1.0D);
+         this.wizardSetCooldown = b.comment("Same, for spell cooldowns (0.05 = 5% shorter).")
+                 .defineInRange("wizardSetCooldownReduction", 0.05D, 0.0D, 1.0D);
          b.pop();
 
          b.comment("Crate upgrades (an addition of this port, not in the original mod):",
@@ -145,6 +165,24 @@ public final class VCConfig {
 
    public static float holyHandGrenadeStrength() {
       return COMMON.holyHandGrenadeStrength.get().floatValue();
+   }
+
+   /** Staffs use XAT mana (when XAT is installed); on when the config isn't loaded yet. */
+   public static boolean staffUsesXatMana() {
+      return !SPEC.isLoaded() || COMMON.staffUsesXatMana.get();
+   }
+
+   public static float staffXatManaCost() {
+      return SPEC.isLoaded() ? COMMON.staffXatManaCost.get().floatValue() : 10.0F;
+   }
+
+   /** Wizard set reductions as fractions (0.05 = 5%). */
+   public static double wizardSetSpellCost() {
+      return SPEC.isLoaded() ? COMMON.wizardSetSpellCost.get() : 0.05D;
+   }
+
+   public static double wizardSetCooldown() {
+      return SPEC.isLoaded() ? COMMON.wizardSetCooldown.get() : 0.05D;
    }
 
    /** 升级只发生在进世界之后，那时配置早已加载；未加载时按默认值（开启）处理。 */

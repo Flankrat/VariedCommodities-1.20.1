@@ -542,6 +542,7 @@
   "variedcommodities.message.edit_icon": "从现在起十秒内，您能用右击来设置任何物品的图标",
   "variedcommodities.tooltip.crate_capacity": "容量：%s 格",
   "variedcommodities.tooltip.crate_upgrade": "潜行时手持%s右键可升级",
+  "variedcommodities.tooltip.wizard_set_bonus": "整套：法术消耗降低%s%%，冷却缩短%s%%",
   "variedcommodities.trader.busy": "此交易方块已被占用",
   "variedcommodities.trader.cancelled": "交易已被取消",
   "variedcommodities.trader.complete": "交易成功",

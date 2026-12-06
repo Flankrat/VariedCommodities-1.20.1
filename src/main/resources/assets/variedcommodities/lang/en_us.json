@@ -542,6 +542,7 @@
   "variedcommodities.message.edit_icon": "You have 10 seconds to place an normal item, blocks dont work",
   "variedcommodities.tooltip.crate_capacity": "Capacity: %s slots",
   "variedcommodities.tooltip.crate_upgrade": "Sneak + right-click with %s to upgrade",
+  "variedcommodities.tooltip.wizard_set_bonus": "Full set: spells cost %s%% less, %s%% shorter cooldowns",
   "variedcommodities.trader.busy": "Already in use",
   "variedcommodities.trader.cancelled": "Trade was cancelled",
   "variedcommodities.trader.complete": "Trade completed succesfully",
