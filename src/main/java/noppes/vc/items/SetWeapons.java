@@ -29,8 +29,9 @@ import noppes.vc.init.VCWeapons;
  * Set weapons: Varied Commodities weapons that do more while their armour set is worn (numbers in the [set_weapons]
  * config).
  * <ul>
- *    <li>Musket + whole X407 set: Power Shot, shots go through extra targets and it reloads faster ({@link ItemMusket}).</li>
- *    <li>Katana + ninja set: Swift Strikes, faster attacks with the katana in the main hand and Speed II on a kill.</li>
+ *    <li>Musket and machine gun + whole X407 set: Power Shot, shots go through extra targets and they reload faster
+ *    ({@link ItemMusket}, {@link ItemMachineGun}).</li>
+ *    <li>Katana + ninja set: Swift Strikes, faster attacks with the katana in the main hand and Speed III on a kill.</li>
  *    <li>Chicken sword (+ cow leather set): see {@link ItemChickenSword}.</li>
  * </ul>
  * The set checks look at the worn armour directly, so they work without any other mod. Each weapon's tooltip
@@ -108,6 +109,9 @@ public final class SetWeapons {
       List<Component> tip = event.getToolTip();
       if (item == VCWeapons.MUSKET.get()) {
          add(tip, "musket", player != null && wearingX407(player), VCConfig.musketX407Pierce(), VCConfig.musketX407ReloadTicks() / 20.0F);
+      } else if (item == VCWeapons.MACHINE_GUN.get()) {
+         // same set and the same Power Shot as the musket, with the machine gun's own numbers
+         add(tip, "machine_gun", player != null && wearingX407(player), VCConfig.machineGunX407Pierce(), VCConfig.machineGunX407ReloadTicks() / 20.0F);
       } else if (item == VCWeapons.KATANA.get()) {
          add(tip, "katana", player != null && wearingNinja(player),
                  Math.round(VCConfig.katanaNinjaAttackSpeed() * 100), VCConfig.katanaNinjaKillSpeedTicks() / 20.0F);

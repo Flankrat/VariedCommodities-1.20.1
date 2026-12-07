@@ -547,6 +547,8 @@
   "variedcommodities.tooltip.wizard_set_staff": "Found together with the Wooden Staff",
   "variedcommodities.tooltip.set_weapon.musket": "Set weapon: X407 Power Armor",
   "variedcommodities.tooltip.set_weapon.musket.bonus": "Power Shot: with the full set, shots go through %s extra targets and reload in %ss",
+  "variedcommodities.tooltip.set_weapon.machine_gun": "Set weapon: X407 Power Armor",
+  "variedcommodities.tooltip.set_weapon.machine_gun.bonus": "Power Shot: with the full set, shots go through %s extra target(s) and a full reload takes %ss",
   "variedcommodities.tooltip.set_weapon.katana": "Set weapon: Ninja set",
   "variedcommodities.tooltip.set_weapon.katana.bonus": "Swift Strikes: with the set, attacks are %s%% faster and kills give Speed III for %ss",
   "variedcommodities.tooltip.chicken_sword": "Hits cluck and launch mobs into the air",

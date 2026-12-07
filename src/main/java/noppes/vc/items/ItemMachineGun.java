@@ -30,6 +30,8 @@ public class ItemMachineGun extends Item {
    /** 射速：每 6 刻一发。 */
    private static final int FIRE_INTERVAL = 6;
    private static final int MAGAZINE = 8;
+   /** Ticks of holding use for a full magazine without the X407 set. */
+   private static final int RELOAD_TICKS = 40;
 
    public ItemMachineGun(Properties props) {
       super(props);
@@ -84,6 +86,9 @@ public class ItemMachineGun extends Item {
 
       EntityProjectile bullet = new EntityProjectile(level, entity, new ItemStack(VCWeapons.BULLET.get()));
       bullet.damage = VCConfig.machineGunDamage();
+      if (SetWeapons.wearingX407(entity)) {
+         bullet.pierce = VCConfig.machineGunX407Pierce();   // Power Shot, shared with the musket: goes through extra targets
+      }
       bullet.setSpeed(40);
       bullet.fire(2.0F);
       VCItemUtil.playSound(entity, VCSounds.GUN_PISTOL_SHOT.get(), 0.9F,
@@ -107,7 +112,9 @@ public class ItemMachineGun extends Item {
       int ticks = getUseDuration(stack) - timeLeft;
       int shotsLeft = tag.getInt(SHOTS_LEFT) - ticks / FIRE_INTERVAL;
       if (tag.getBoolean(RELOADING)) {
-         int reloaded = ticks > 40 ? MAGAZINE : ticks / 5;
+         // holding use fills the magazine bit by bit: full after 40 ticks, or the shorter X407 time
+         int full = SetWeapons.wearingX407(player) ? VCConfig.machineGunX407ReloadTicks() : RELOAD_TICKS;
+         int reloaded = ticks > full ? MAGAZINE : ticks * MAGAZINE / full;
          if (reloaded > 1) {
             tag.putInt(SHOTS_LEFT, reloaded);
             tag.putBoolean(RELOADING, false);

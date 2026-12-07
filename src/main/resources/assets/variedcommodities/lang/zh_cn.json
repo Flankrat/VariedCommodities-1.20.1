@@ -546,6 +546,8 @@
   "variedcommodities.tooltip.wizard_set_staff": "与木法杖一同获得",
   "variedcommodities.tooltip.set_weapon.musket": "套装武器：X407 动力装甲",
   "variedcommodities.tooltip.set_weapon.musket.bonus": "强力射击：穿戴整套时，子弹可额外穿透 %s 个目标，装填只需 %s 秒",
+  "variedcommodities.tooltip.set_weapon.machine_gun": "套装武器：X407 动力装甲",
+  "variedcommodities.tooltip.set_weapon.machine_gun.bonus": "强力射击：穿戴整套时，子弹可穿透 %s 个额外目标，装满弹匣只需 %s 秒",
   "variedcommodities.tooltip.set_weapon.katana": "套装武器：忍者套装",
   "variedcommodities.tooltip.set_weapon.katana.bonus": "迅捷连斩：穿戴整套时，攻击速度提高 %s%%，击杀后获得速度 III %s 秒",
   "variedcommodities.tooltip.chicken_sword": "击中时咯咯叫，并把生物击飞到空中",
