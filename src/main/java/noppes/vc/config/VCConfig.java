@@ -40,6 +40,13 @@ public final class VCConfig {
       public final ForgeConfigSpec.DoubleValue staffXatManaCost;
       public final ForgeConfigSpec.DoubleValue wizardSetSpellCost;
       public final ForgeConfigSpec.DoubleValue wizardSetCooldown;
+      public final ForgeConfigSpec.IntValue musketX407Pierce;
+      public final ForgeConfigSpec.IntValue musketX407ReloadTicks;
+      public final ForgeConfigSpec.DoubleValue katanaNinjaAttackSpeed;
+      public final ForgeConfigSpec.IntValue katanaNinjaKillSpeedTicks;
+      public final ForgeConfigSpec.DoubleValue chickenSwordLaunch;
+      public final ForgeConfigSpec.IntValue chickenSwordSlowFallTicks;
+      public final ForgeConfigSpec.DoubleValue chickenSwordCowDropChance;
       public final ForgeConfigSpec.BooleanValue crateUpgrades;
       public final ForgeConfigSpec.BooleanValue ironChestsUpgrades;
       /** 升级到各档所需的材料数；木质档不是升级目标，不在表中。 */
@@ -83,6 +90,24 @@ public final class VCConfig {
                  .defineInRange("wizardSetSpellCostReduction", 0.05D, 0.0D, 1.0D);
          this.wizardSetCooldown = b.comment("Same, for spell cooldowns (0.05 = 5% shorter).")
                  .defineInRange("wizardSetCooldownReduction", 0.05D, 0.0D, 1.0D);
+         b.pop();
+
+         b.comment("Set weapons (additions of this port): weapons that do more with their armour set.")
+                 .push("set_weapons");
+         this.musketX407Pierce = b.comment("With the whole X407 set on, musket shots go through this many extra targets.")
+                 .defineInRange("musketX407Pierce", 2, 0, 100);
+         this.musketX407ReloadTicks = b.comment("With the whole X407 set on, ticks the musket takes to reload (normally 60).")
+                 .defineInRange("musketX407ReloadTicks", 30, 1, 60);
+         this.katanaNinjaAttackSpeed = b.comment("With the ninja set on, the katana in the main hand attacks this much faster (0.3 = +30%).")
+                 .defineInRange("katanaNinjaAttackSpeed", 0.3D, 0.0D, 10.0D);
+         this.katanaNinjaKillSpeedTicks = b.comment("With the ninja set on, a katana kill gives Speed III for this many ticks. 0 disables.")
+                 .defineInRange("katanaNinjaKillSpeedTicks", 60, 0, 6000);
+         this.chickenSwordLaunch = b.comment("Upward push the chicken sword gives the mob it hits (0 disables).")
+                 .defineInRange("chickenSwordLaunch", 0.6D, 0.0D, 5.0D);
+         this.chickenSwordSlowFallTicks = b.comment("Ticks of Slow Falling the chicken sword gives the mob it hits (0 disables).")
+                 .defineInRange("chickenSwordSlowFallTicks", 60, 0, 6000);
+         this.chickenSwordCowDropChance = b.comment("With the cow leather set on, chance a chicken sword hit makes the mob drop an egg or leather.")
+                 .defineInRange("chickenSwordCowDropChance", 0.1D, 0.0D, 1.0D);
          b.pop();
 
          b.comment("Crate upgrades (an addition of this port, not in the original mod):",
@@ -183,6 +208,35 @@ public final class VCConfig {
 
    public static double wizardSetCooldown() {
       return SPEC.isLoaded() ? COMMON.wizardSetCooldown.get() : 0.05D;
+   }
+
+   // set weapons; the fallbacks are the defaults
+   public static int musketX407Pierce() {
+      return SPEC.isLoaded() ? COMMON.musketX407Pierce.get() : 2;
+   }
+
+   public static int musketX407ReloadTicks() {
+      return SPEC.isLoaded() ? COMMON.musketX407ReloadTicks.get() : 30;
+   }
+
+   public static double katanaNinjaAttackSpeed() {
+      return SPEC.isLoaded() ? COMMON.katanaNinjaAttackSpeed.get() : 0.3D;
+   }
+
+   public static int katanaNinjaKillSpeedTicks() {
+      return SPEC.isLoaded() ? COMMON.katanaNinjaKillSpeedTicks.get() : 60;
+   }
+
+   public static double chickenSwordLaunch() {
+      return SPEC.isLoaded() ? COMMON.chickenSwordLaunch.get() : 0.6D;
+   }
+
+   public static int chickenSwordSlowFallTicks() {
+      return SPEC.isLoaded() ? COMMON.chickenSwordSlowFallTicks.get() : 60;
+   }
+
+   public static double chickenSwordCowDropChance() {
+      return SPEC.isLoaded() ? COMMON.chickenSwordCowDropChance.get() : 0.1D;
    }
 
    /** 升级只发生在进世界之后，那时配置早已加载；未加载时按默认值（开启）处理。 */

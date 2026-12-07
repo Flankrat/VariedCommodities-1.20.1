@@ -123,7 +123,9 @@ public final class VCItems {
    public static final RegistryObject<Item> SKULL = item("skull", basic());
    public static final RegistryObject<Item> LIGHTER =
            register("lighter", () -> new FlintAndSteelItem(durable(64)), ORDER);
-   public static final RegistryObject<Item> CHICKEN_SWORD = item("chicken_sword", single());  // 原作 setFull3D()，1.20.1 由物品模型 display 决定（P5）
+   // a real wooden-tier sword with meme hits (ItemChickenSword); it was a plain item with no damage
+   public static final RegistryObject<Item> CHICKEN_SWORD = register("chicken_sword",
+           () -> new noppes.vc.items.ItemChickenSword(noppes.vc.items.VCTier.WOOD, 1, noppes.vc.items.VCItemProps.tool(noppes.vc.items.VCTier.WOOD)), ORDER);  // 原作 setFull3D()，1.20.1 由物品模型 display 决定（P5）
    public static final RegistryObject<Item> HANDCUFFS = item("handcuffs", single());  // 原作 setFull3D()，1.20.1 由物品模型 display 决定（P5）
    public static final RegistryObject<Item> MAGIC_WAND =
            register("magic_wand", () -> new ItemWand(single()), ORDER);

@@ -35,6 +35,11 @@ public class ItemMusket extends Item {
       super(props);
    }
 
+   /** Reload time; shorter with the whole X407 set on (Power Shot, see SetWeapons). */
+   private static int reloadTicks(Player player) {
+      return SetWeapons.wearingX407(player) ? VCConfig.musketX407ReloadTicks() : RELOAD_TICKS;
+   }
+
    @Override
    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
       ItemStack stack = player.getItemInHand(hand);
@@ -65,7 +70,7 @@ public class ItemMusket extends Item {
       CompoundTag tag = stack.getTag();
       if (tag != null && tag.getBoolean(RELOADING)
               && VCItemUtil.hasItem(player, VCWeapons.BULLET.get())
-              && getUseDuration(stack) - remaining == RELOAD_TICKS) {
+              && getUseDuration(stack) - remaining == reloadTicks(player)) {
          VCItemUtil.playSound(player, VCSounds.GUN_AK47_LOAD.get(), 1.0F, 1.0F);
          tag.putBoolean(LOADED, true);
       }
@@ -101,6 +106,9 @@ public class ItemMusket extends Item {
       EntityProjectile bullet = new EntityProjectile(level, entity, new ItemStack(VCWeapons.BULLET.get()));
       bullet.damage = VCConfig.musketDamage();
       bullet.punch = VCConfig.musketKnockback();
+      if (SetWeapons.wearingX407(entity)) {
+         bullet.pierce = VCConfig.musketX407Pierce();   // Power Shot: goes through extra targets
+      }
       bullet.setSpeed(50);
       bullet.fire(2.0F);
       level.addFreshEntity(bullet);

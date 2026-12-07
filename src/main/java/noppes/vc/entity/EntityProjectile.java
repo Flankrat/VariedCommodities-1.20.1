@@ -83,6 +83,9 @@ public class EntityProjectile extends ThrowableProjectile {
    /** 取代原作的 IProjectileCallback：命中生物时按等级判定是否附加效果。 */
    public int poison;
    public int confusion;
+   /** How many more entities the shot goes through after hitting one (musket Power Shot). Not saved. */
+   public int pierce;
+   private final java.util.Set<Integer> piercedIds = new java.util.HashSet<>();
 
    private Vec3 acceleration = Vec3.ZERO;
    private boolean inGround;
@@ -262,13 +265,21 @@ public class EntityProjectile extends ThrowableProjectile {
       }
 
       HitResult hit = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
-      if (hit.getType() != HitResult.Type.MISS
+      while (hit.getType() != HitResult.Type.MISS
               && !net.minecraftforge.event.ForgeEventFactory.onProjectileImpact(this, hit)) {
          setRotating(false);
+         int piercedBefore = this.piercedIds.size();
          onHit(hit);
          if (isRemoved()) {
             return;
          }
+         // A piercing shot moves several blocks a tick, so more targets can sit on this same stretch.
+         // Look again (canHitEntity now skips the ones already hit), like vanilla's piercing arrows do;
+         // stop once a hit did not pierce, so a block or a blocked hit can't loop forever.
+         if (this.piercedIds.size() == piercedBefore) {
+            break;
+         }
+         hit = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
       }
 
       Vec3 motion = getDeltaMovement();
@@ -329,6 +340,9 @@ public class EntityProjectile extends ThrowableProjectile {
       if (target == getOwner()) {
          return this.ticksInAir >= 25;
       }
+      if (this.piercedIds.contains(target.getId())) {
+         return false;   // a piercing shot already went through this one
+      }
       return super.canHitEntity(target);
    }
 
@@ -373,6 +387,12 @@ public class EntityProjectile extends ThrowableProjectile {
       }
       breakParticles();
       explodeIfNeeded();
+      if (this.pierce > 0) {
+         // goes on to the next target; canHitEntity skips the ones it already went through
+         this.pierce--;
+         this.piercedIds.add(target.getId());
+         return;
+      }
       if (!this.level().isClientSide && (this.destroyedOnEntityHit || !(isArrow() || sticksToWalls()))) {
          discard();
       }
