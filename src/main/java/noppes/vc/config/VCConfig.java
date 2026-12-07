@@ -42,8 +42,9 @@ public final class VCConfig {
       public final ForgeConfigSpec.DoubleValue wizardSetCooldown;
       public final ForgeConfigSpec.IntValue musketX407Pierce;
       public final ForgeConfigSpec.IntValue musketX407ReloadTicks;
-      public final ForgeConfigSpec.IntValue machineGunX407Pierce;
-      public final ForgeConfigSpec.IntValue machineGunX407ReloadTicks;
+      public final ForgeConfigSpec.IntValue machineGunX407SlowTicks;
+      public final ForgeConfigSpec.IntValue machineGunX407SlowLevel;
+      public final ForgeConfigSpec.DoubleValue machineGunX407Spread;
       public final ForgeConfigSpec.DoubleValue katanaNinjaAttackSpeed;
       public final ForgeConfigSpec.IntValue katanaNinjaKillSpeedTicks;
       public final ForgeConfigSpec.DoubleValue chickenSwordLaunch;
@@ -100,10 +101,12 @@ public final class VCConfig {
                  .defineInRange("musketX407Pierce", 2, 0, 100);
          this.musketX407ReloadTicks = b.comment("With the whole X407 set on, ticks the musket takes to reload (normally 60).")
                  .defineInRange("musketX407ReloadTicks", 30, 1, 60);
-         this.machineGunX407Pierce = b.comment("With the whole X407 set on, machine gun shots go through this many extra targets.")
-                 .defineInRange("machineGunX407Pierce", 1, 0, 100);
-         this.machineGunX407ReloadTicks = b.comment("With the whole X407 set on, ticks of holding use the machine gun needs for a full magazine (normally 40).")
-                 .defineInRange("machineGunX407ReloadTicks", 20, 1, 40);
+         this.machineGunX407SlowTicks = b.comment("With the whole X407 set on, ticks of Slowness each machine gun hit gives (0 disables).")
+                 .defineInRange("machineGunX407SlowTicks", 40, 0, 6000);
+         this.machineGunX407SlowLevel = b.comment("Level of that Slowness (2 = Slowness II).")
+                 .defineInRange("machineGunX407SlowLevel", 2, 1, 10);
+         this.machineGunX407Spread = b.comment("With the whole X407 set on, the machine gun's spread (normally 2.0; lower is more accurate, 0 = dead straight).")
+                 .defineInRange("machineGunX407Spread", 0.5D, 0.0D, 2.0D);
          this.katanaNinjaAttackSpeed = b.comment("With the ninja set on, the katana in the main hand attacks this much faster (0.3 = +30%).")
                  .defineInRange("katanaNinjaAttackSpeed", 0.3D, 0.0D, 10.0D);
          this.katanaNinjaKillSpeedTicks = b.comment("With the ninja set on, a katana kill gives Speed III for this many ticks. 0 disables.")
@@ -225,12 +228,16 @@ public final class VCConfig {
       return SPEC.isLoaded() ? COMMON.musketX407ReloadTicks.get() : 30;
    }
 
-   public static int machineGunX407Pierce() {
-      return SPEC.isLoaded() ? COMMON.machineGunX407Pierce.get() : 1;
+   public static int machineGunX407SlowTicks() {
+      return SPEC.isLoaded() ? COMMON.machineGunX407SlowTicks.get() : 40;
    }
 
-   public static int machineGunX407ReloadTicks() {
-      return SPEC.isLoaded() ? COMMON.machineGunX407ReloadTicks.get() : 20;
+   public static int machineGunX407SlowLevel() {
+      return SPEC.isLoaded() ? COMMON.machineGunX407SlowLevel.get() : 2;
+   }
+
+   public static float machineGunX407Spread() {
+      return SPEC.isLoaded() ? COMMON.machineGunX407Spread.get().floatValue() : 0.5F;
    }
 
    public static double katanaNinjaAttackSpeed() {

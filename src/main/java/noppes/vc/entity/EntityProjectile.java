@@ -86,6 +86,10 @@ public class EntityProjectile extends ThrowableProjectile {
    /** How many more entities the shot goes through after hitting one (musket Power Shot). Not saved. */
    public int pierce;
    private final java.util.Set<Integer> piercedIds = new java.util.HashSet<>();
+   /** Ticks of Slowness a hit gives (machine gun Suppressing Fire); 0 = none. Not saved. */
+   public int slowTicks;
+   /** Slowness amplifier for {@link #slowTicks} (1 = Slowness II). */
+   public int slowAmplifier;
 
    private Vec3 acceleration = Vec3.ZERO;
    private boolean inGround;
@@ -405,6 +409,10 @@ public class EntityProjectile extends ThrowableProjectile {
       }
       if (this.poison > 0 && living.getRandom().nextInt(4) < this.poison) {
          living.addEffect(new MobEffectInstance(MobEffects.POISON, 100));
+      }
+      if (this.slowTicks > 0) {
+         // set by the shooter (machine gun + X407); every hit slows, owner passed so it counts as their effect
+         living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, this.slowTicks, this.slowAmplifier), getOwner());
       }
    }
 
