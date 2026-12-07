@@ -57,15 +57,34 @@ public final class WizardSetBonus {
       apply(player, COOLDOWN, COOLDOWN_ID, "VC wizard set spell cooldown", full ? VCConfig.wizardSetCooldown() : 0);
    }
 
-   /** The bonus line on each wizard piece, only when Electroblob's Wizardry is installed. */
+   /**
+    * The set lines on each wizard piece, only when Electroblob's Wizardry is installed: how many pieces the player
+    * wears, what the full set does (lit up while it's active) and that the Wooden Staff belongs to the set.
+    */
    @SubscribeEvent
    public static void onTooltip(ItemTooltipEvent event) {
       Item item = event.getItemStack().getItem();
-      if (isWizardPiece(item) && ModList.get().isLoaded("ebwizardry")) {
-         event.getToolTip().add(Component.translatable("variedcommodities.tooltip.wizard_set_bonus",
-                 Math.round(VCConfig.wizardSetSpellCost() * 100), Math.round(VCConfig.wizardSetCooldown() * 100))
-                 .withStyle(ChatFormatting.DARK_PURPLE));
+      if (!isWizardPiece(item) || !ModList.get().isLoaded("ebwizardry")) {
+         return;
       }
+      int worn = event.getEntity() == null ? 0 : piecesWorn(event.getEntity());
+      boolean full = worn == 3;
+      event.getToolTip().add(Component.translatable("variedcommodities.tooltip.wizard_set", worn)
+              .withStyle(ChatFormatting.DARK_PURPLE));
+      event.getToolTip().add(Component.translatable("variedcommodities.tooltip.wizard_set_bonus",
+              Math.round(VCConfig.wizardSetSpellCost() * 100), Math.round(VCConfig.wizardSetCooldown() * 100))
+              .withStyle(full ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.GRAY));
+      event.getToolTip().add(Component.translatable("variedcommodities.tooltip.wizard_set_staff")
+              .withStyle(ChatFormatting.GRAY));
+   }
+
+   /** How many wizard set pieces the entity has on (0-3). */
+   private static int piecesWorn(LivingEntity entity) {
+      int worn = 0;
+      if (entity.getItemBySlot(EquipmentSlot.HEAD).is(VCArmors.WIZARD_HEAD.get())) worn++;
+      if (entity.getItemBySlot(EquipmentSlot.CHEST).is(VCArmors.WIZARD_CHEST.get())) worn++;
+      if (entity.getItemBySlot(EquipmentSlot.LEGS).is(VCArmors.WIZARD_PANTS.get())) worn++;
+      return worn;
    }
 
    public static boolean wearingFullSet(LivingEntity entity) {

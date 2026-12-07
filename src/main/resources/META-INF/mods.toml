@@ -25,3 +25,12 @@ description='''Varied blocks and items with different functionalities. A faithfu
     versionRange="[1.20.1,1.21)"
     ordering="NONE"
     side="BOTH"
+
+# Optional: with it the Wooden Staff is a Wizardry wand. Needs IElementValue.getElement(ItemStack) for the
+# per-spell element (without it the staff still works as a plain Magic wand).
+[[dependencies.variedcommodities]]
+    modId="ebwizardry"
+    mandatory=false
+    versionRange="[0.8.11,)"
+    ordering="AFTER"
+    side="BOTH"
