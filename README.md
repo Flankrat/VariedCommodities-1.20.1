@@ -13,7 +13,7 @@ All the credit for the mod itself — the ideas, textures, models and sounds —
 Pretty much everything from the 1.12.2 version:
 
 - **Furniture**: tables that join together, chairs and stools you can sit on, couches that connect and can be dyed, shelves, beams, crates, barrels, weapon racks, pedestals that show off an item, banners, tall lamps, lamps, candles, campfires, signs, big signs and tombstones you can write on, a book stand, crystal blocks and blood splatters
-- **Carpentry bench**: a 4×4 crafting table. Most VC recipes need it, and normal crafting recipes work on it too
+- **Carpentry bench**: a 4×4 crafting table. Most VC recipes need it
 - **Weapons**: a huge pile of them (swords, daggers, spears, battleaxes, glaives, halberds, scythes and more) in materials from wood and stone up to bronze, emerald, demonic, frost and mithril. Daggers can be flipped to a reverse grip in the crafting grid
 - **Ranged stuff**: guns, a musket, a machine gun, a crossbow, magic staffs, elemental staffs, kunai, shuriken, a slingshot and the Holy Hand Grenade
 - **Armor**, musical instruments, coins, gems, ingots and a recipe book
@@ -22,6 +22,7 @@ Pretty much everything from the 1.12.2 version:
 
 - **Furniture is a lot lighter on your FPS.** The original drew every piece of furniture with a custom renderer every frame, which is why big builds used to lag. Here almost all of it is a normal block model, and only things that actually show an item (pedestals, weapon racks, banners, etc.) still need a renderer.
 - **No trading block.** It was left out on purpose.
+- **The carpentry bench only makes its own recipes** (1.5.3). In the original it was also a full crafting table, which let players craft items that other mods lock on the crafting table.
 - **No tracking.** The original sent the server's address to the author's website whenever a player joined. That part is gone.
 - **Enchantments are off by default.** The four VC enchantments only work on VC guns and staffs, so having them on just clutters the enchanting table for everyone. You can turn them on in the config (needs a restart).
 - **Most recipes are off by default.** Only the carpentry bench and the crates are enabled out of the box, since this is mostly a decoration mod. Every recipe has its own on/off switch in the config.
