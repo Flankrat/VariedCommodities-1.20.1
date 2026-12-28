@@ -16,8 +16,6 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.inventory.TransientCraftingContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeManager;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import noppes.vc.blocks.BlockCarpentryBench;
 import noppes.vc.init.VCMenus;
@@ -28,11 +26,8 @@ import noppes.vc.init.VCRecipes;
  *
  * <p>槽位坐标逐个取自原作 {@code ContainerCarpentryBench}，所以界面贴图 carpentry.png 能直接对上。
  *
- * <p><b>木工台是「4×4 的万能工作台」，不是独立配方池。</b>原作 {@code VCRecipes.match()} 遍历的是
- * <i>整个原版配方注册表</i>（{@code registry.getValues()}），只是把匹配窗口从 3×3 放宽到 4×4 偏移扫描；
- * 而 {@code RecipeContainer.add()} 造的又是原版 {@code ShapedRecipes} 并注册进原版表。
- * 所以在木工台上能做出原版的一切配方，VC 自己那 40 条不超过 3×3 的配方也能在普通工作台上做。
- * 这里据此两次查询：先查 4×4 专用池，没有再回退原版 {@link RecipeType#CRAFTING}。
+ * <p>Only makes the bench's own 4x4 carpentry recipes ({@link VCRecipes#CARPENTRY_TYPE}). In 1.12 it was also a full
+ * crafting table; that was dropped in 1.5.3, see {@link #findRecipe}.
  */
 public class CarpentryMenu extends AbstractContainerMenu {
 
@@ -91,7 +86,6 @@ public class CarpentryMenu extends AbstractContainerMenu {
          return;
       }
       ItemStack result = ItemStack.EMPTY;
-      // 先 4×4 专用池，再回退原版工作台配方——木工台是万能台，见类注释
       Optional<? extends Recipe<CraftingContainer>> recipe = findRecipe(level, this.craftSlots);
       // 三参重载会按 doLimitedCrafting 游戏规则判定玩家是否已解锁该配方，与原版工作台一致
       if (recipe.isPresent() && this.resultSlots.setRecipeUsed(level, serverPlayer, recipe.get())) {
@@ -177,15 +171,11 @@ public class CarpentryMenu extends AbstractContainerMenu {
    }
 
    /**
-    * The recipe in the grid: the 4x4 carpentry recipes first, then vanilla crafting table recipes (1.2).
+    * The recipe in the grid. Only the bench's own carpentry recipes (1.5.3): it used to fall back to every crafting
+    * table recipe, which let players craft items that other mods lock on the crafting table (Talents' level locks).
     * Shared with {@link CarpentryResultSlot}, so taking the result uses the same recipe's leftovers.
     */
    static Optional<? extends Recipe<CraftingContainer>> findRecipe(Level level, CraftingContainer grid) {
-      RecipeManager recipes = level.getRecipeManager();
-      Optional<? extends Recipe<CraftingContainer>> recipe = recipes.getRecipeFor(VCRecipes.CARPENTRY_TYPE.get(), grid, level);
-      if (recipe.isEmpty()) {
-         recipe = recipes.getRecipeFor(RecipeType.CRAFTING, grid, level);
-      }
-      return recipe;
+      return level.getRecipeManager().getRecipeFor(VCRecipes.CARPENTRY_TYPE.get(), grid, level);
    }
 }
