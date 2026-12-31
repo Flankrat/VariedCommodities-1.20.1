@@ -1,27 +1,36 @@
 modLoader="javafml"
-loaderVersion="${forge_loader_version_range}"
-license="${mod_license}"
-issueTrackerURL="https://github.com/muxi114514/VariedCommodities-1.20.1/issues"
+loaderVersion="[47,)"
+license="CC BY-NC 3.0"
+issueTrackerURL="https://github.com/Flankrat/VariedCommodities-1.20.1/issues"
 
 [[mods]]
-modId="${mod_id}"
+modId="variedcommodities"
 version="${mod_version}"
-displayName="${mod_name}"
+displayName="VariedCommodities"
 displayURL="http://www.kodevelopment.nl/minecraft/varied-commodities"
-authors="${mod_authors}"
+authors="Noppes, ported by MX, continued by Flankrat"
 credits="Original mod by Noppes (kodevelopment.nl). Licensed under Creative Commons Attribution-NonCommercial 3.0 Unported (CC BY-NC 3.0). This is a faithful, non-commercial port to Minecraft 1.20.1."
-description='''${mod_description}'''
+description='''Varied blocks and items with different functionalities. A faithful 1.20.1 port of Noppes' Varied Commodities (1.12.2), licensed CC BY-NC 3.0.'''
 
-[[dependencies.${mod_id}]]
+[[dependencies.variedcommodities]]
     modId="forge"
     mandatory=true
-    versionRange="${forge_version_range}"
+    versionRange="[47.3.0,)"
     ordering="NONE"
     side="BOTH"
 
-[[dependencies.${mod_id}]]
+[[dependencies.variedcommodities]]
     modId="minecraft"
     mandatory=true
-    versionRange="[${minecraft_version},1.21)"
+    versionRange="[1.20.1,1.21)"
     ordering="NONE"
+    side="BOTH"
+
+# Optional: with it the Wooden Staff is a Wizardry wand. Needs IElementValue.getElement(ItemStack) for the
+# per-spell element (without it the staff still works as a plain Magic wand).
+[[dependencies.variedcommodities]]
+    modId="ebwizardry"
+    mandatory=false
+    versionRange="[0.8.11,)"
+    ordering="AFTER"
     side="BOTH"

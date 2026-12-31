@@ -6,7 +6,6 @@ import java.util.List;
 
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
-import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
@@ -75,6 +74,9 @@ public class VCJeiPlugin implements IModPlugin {
       List<Component> lines = new ArrayList<>();
       lines.add(Component.translatable("variedcommodities.jei.crate_upgrade"));
       VCBlocks.UPGRADED_CRATE.forEach((tier, block) -> {
+         if (tier.material() == null) {
+            return; // the dirt crate has no upgrade material, so it isn't part of this page
+         }
          crates.add(new ItemStack(block.get()));
          lines.add(Component.translatable("variedcommodities.jei.crate_tier",
                  block.get().getName(), tier.size(), VCConfig.crateUpgradeCost(tier),
@@ -85,11 +87,9 @@ public class VCJeiPlugin implements IModPlugin {
 
    @Override
    public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
-      // 两款木工台都挂在原版合成页上：它们是 4×4 的万能工作台，原版配方照做不误
-      registration.addRecipeCatalyst(new ItemStack(VCBlocks.CARPENTRY_BENCH.get()),
-              CarpentryCategory.TYPE, RecipeTypes.CRAFTING);
-      registration.addRecipeCatalyst(new ItemStack(VCBlocks.CARPENTRY_BENCH_ANVIL.get()),
-              CarpentryCategory.TYPE, RecipeTypes.CRAFTING);
+      // both benches only make the 4x4 carpentry recipes, so not on the crafting table page (1.5.3)
+      registration.addRecipeCatalyst(new ItemStack(VCBlocks.CARPENTRY_BENCH.get()), CarpentryCategory.TYPE);
+      registration.addRecipeCatalyst(new ItemStack(VCBlocks.CARPENTRY_BENCH_ANVIL.get()), CarpentryCategory.TYPE);
    }
 
    @Override
@@ -99,7 +99,5 @@ public class VCJeiPlugin implements IModPlugin {
               CarpentryCategory.TYPE,
               CarpentryMenu.GRID_START, CarpentryMenu.GRID * CarpentryMenu.GRID,
               CarpentryMenu.INV_START, CarpentryMenu.HOTBAR_END - CarpentryMenu.INV_START);
-      // 原版 3×3 配方：需要换算行列，见 CraftingTransferInfo
-      registration.addRecipeTransferHandler(new CraftingTransferInfo());
    }
 }

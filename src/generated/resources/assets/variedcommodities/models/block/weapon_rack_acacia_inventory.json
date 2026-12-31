@@ -1,0 +1,7 @@
+{
+  "parent": "variedcommodities:block/shape/weapon_rack_item",
+  "textures": {
+    "particle": "minecraft:block/acacia_planks",
+    "planks": "minecraft:block/acacia_planks"
+  }
+}

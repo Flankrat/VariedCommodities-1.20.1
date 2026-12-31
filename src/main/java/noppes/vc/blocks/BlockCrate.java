@@ -52,7 +52,8 @@ public class BlockCrate extends BlockBasicRotated implements EntityBlock {
 
    /** 能否就地升级。木桶覆写为 false（用户决定只做板条箱）。 */
    public boolean upgradable() {
-      return true;
+      // the top tiers (and the dirt crate) have nothing above them to upgrade to
+      return !this.tier.higher().isEmpty();
    }
 
    @Override

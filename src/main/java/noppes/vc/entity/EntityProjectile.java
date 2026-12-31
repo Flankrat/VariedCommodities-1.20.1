@@ -83,6 +83,13 @@ public class EntityProjectile extends ThrowableProjectile {
    /** 取代原作的 IProjectileCallback：命中生物时按等级判定是否附加效果。 */
    public int poison;
    public int confusion;
+   /** How many more entities the shot goes through after hitting one (musket Power Shot). Not saved. */
+   public int pierce;
+   private final java.util.Set<Integer> piercedIds = new java.util.HashSet<>();
+   /** Ticks of Slowness a hit gives (machine gun Suppressing Fire); 0 = none. Not saved. */
+   public int slowTicks;
+   /** Slowness amplifier for {@link #slowTicks} (1 = Slowness II). */
+   public int slowAmplifier;
 
    private Vec3 acceleration = Vec3.ZERO;
    private boolean inGround;
@@ -106,10 +113,11 @@ public class EntityProjectile extends ThrowableProjectile {
                               LivingEntity thrower, ItemStack display) {
       super(type, thrower, level);
       setItemDisplay(display);
+      // 1.2: face where the thrower looks first, so the projectile flies that way from the start
+      moveTo(getX(), getY(), getZ(), thrower.getYRot(), thrower.getXRot());
       // 原作把出生点往身后挪一点，免得贴脸生成
-      double yaw = getYRot() * Mth.DEG_TO_RAD;
-      setPos(getX() - Mth.cos((float) yaw) * 0.1D, getY() - 0.1D,
-              getZ() - Mth.sin((float) yaw) * 0.1D);
+      float yaw = getYRot() * Mth.DEG_TO_RAD;
+      setPos(getX() - Mth.cos(yaw) * 0.1D, getY(), getZ() - Mth.sin(yaw) * 0.1D);
    }
 
    @Override
@@ -261,13 +269,21 @@ public class EntityProjectile extends ThrowableProjectile {
       }
 
       HitResult hit = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
-      if (hit.getType() != HitResult.Type.MISS
+      while (hit.getType() != HitResult.Type.MISS
               && !net.minecraftforge.event.ForgeEventFactory.onProjectileImpact(this, hit)) {
          setRotating(false);
+         int piercedBefore = this.piercedIds.size();
          onHit(hit);
          if (isRemoved()) {
             return;
          }
+         // A piercing shot moves several blocks a tick, so more targets can sit on this same stretch.
+         // Look again (canHitEntity now skips the ones already hit), like vanilla's piercing arrows do;
+         // stop once a hit did not pierce, so a block or a blocked hit can't loop forever.
+         if (this.piercedIds.size() == piercedBefore) {
+            break;
+         }
+         hit = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
       }
 
       Vec3 motion = getDeltaMovement();
@@ -328,6 +344,9 @@ public class EntityProjectile extends ThrowableProjectile {
       if (target == getOwner()) {
          return this.ticksInAir >= 25;
       }
+      if (this.piercedIds.contains(target.getId())) {
+         return false;   // a piercing shot already went through this one
+      }
       return super.canHitEntity(target);
    }
 
@@ -372,6 +391,12 @@ public class EntityProjectile extends ThrowableProjectile {
       }
       breakParticles();
       explodeIfNeeded();
+      if (this.pierce > 0) {
+         // goes on to the next target; canHitEntity skips the ones it already went through
+         this.pierce--;
+         this.piercedIds.add(target.getId());
+         return;
+      }
       if (!this.level().isClientSide && (this.destroyedOnEntityHit || !(isArrow() || sticksToWalls()))) {
          discard();
       }
@@ -384,6 +409,10 @@ public class EntityProjectile extends ThrowableProjectile {
       }
       if (this.poison > 0 && living.getRandom().nextInt(4) < this.poison) {
          living.addEffect(new MobEffectInstance(MobEffects.POISON, 100));
+      }
+      if (this.slowTicks > 0) {
+         // set by the shooter (machine gun + X407); every hit slows, owner passed so it counts as their effect
+         living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, this.slowTicks, this.slowAmplifier), getOwner());
       }
    }
 

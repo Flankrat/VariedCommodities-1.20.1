@@ -84,8 +84,15 @@ public class ItemMachineGun extends Item {
 
       EntityProjectile bullet = new EntityProjectile(level, entity, new ItemStack(VCWeapons.BULLET.get()));
       bullet.damage = VCConfig.machineGunDamage();
+      float spread = 2.0F;
+      if (SetWeapons.wearingX407(entity)) {
+         // Suppressing Fire: every hit slows the target, and the shots spread less
+         bullet.slowTicks = VCConfig.machineGunX407SlowTicks();
+         bullet.slowAmplifier = VCConfig.machineGunX407SlowLevel() - 1;
+         spread = VCConfig.machineGunX407Spread();
+      }
       bullet.setSpeed(40);
-      bullet.fire(2.0F);
+      bullet.fire(spread);
       VCItemUtil.playSound(entity, VCSounds.GUN_PISTOL_SHOT.get(), 0.9F,
               level.getRandom().nextFloat() * 0.3F + 0.8F);
       level.addFreshEntity(bullet);

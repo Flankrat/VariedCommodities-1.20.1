@@ -61,34 +61,34 @@
       "y": 270
     },
     "face=wall,rotation=0": {
-      "model": "variedcommodities:block/candle_wall"
+      "model": "variedcommodities:block/candle_wall",
+      "y": 180
     },
     "face=wall,rotation=1": {
-      "model": "variedcommodities:block/candle_wall"
+      "model": "variedcommodities:block/candle_wall",
+      "y": 180
     },
     "face=wall,rotation=2": {
       "model": "variedcommodities:block/candle_wall",
-      "y": 90
+      "y": 270
     },
     "face=wall,rotation=3": {
       "model": "variedcommodities:block/candle_wall",
-      "y": 90
+      "y": 270
     },
     "face=wall,rotation=4": {
-      "model": "variedcommodities:block/candle_wall",
-      "y": 180
+      "model": "variedcommodities:block/candle_wall"
     },
     "face=wall,rotation=5": {
-      "model": "variedcommodities:block/candle_wall",
-      "y": 180
+      "model": "variedcommodities:block/candle_wall"
     },
     "face=wall,rotation=6": {
       "model": "variedcommodities:block/candle_wall",
-      "y": 270
+      "y": 90
     },
     "face=wall,rotation=7": {
       "model": "variedcommodities:block/candle_wall",
-      "y": 270
+      "y": 90
     }
   }
 }

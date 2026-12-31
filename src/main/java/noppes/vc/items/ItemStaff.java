@@ -16,6 +16,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.util.Mth;
 import org.joml.Vector3f;
 
+import noppes.vc.compat.xat.XatMana;
+import noppes.vc.config.VCConfig;
 import noppes.vc.entity.EntityMagicProjectile;
 import noppes.vc.entity.EntityProjectile;
 import noppes.vc.init.VCEnchants;
@@ -90,7 +92,11 @@ public class ItemStaff extends Item {
       if (tick == chargeTime()) {
          if (entity instanceof Player player && !player.getAbilities().instabuild
                  && !VCEnchants.infinite(stack)) {
-            if (!VCItemUtil.consumeItem(player, VCWeapons.MANA.get())) {
+            // with XAT installed the shot costs mana from the player's XAT bar, otherwise a Mana item (1.12)
+            boolean paid = XatMana.active()
+                    ? XatMana.trySpend(player, VCConfig.staffXatManaCost())
+                    : VCItemUtil.consumeItem(player, VCWeapons.MANA.get());
+            if (!paid) {
                return;
             }
          }

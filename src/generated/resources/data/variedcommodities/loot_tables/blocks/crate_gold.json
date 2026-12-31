@@ -11,11 +11,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "variedcommodities:crate_netherite"
+          "name": "variedcommodities:crate_gold"
         }
       ],
       "rolls": 1.0
     }
   ],
-  "random_sequence": "variedcommodities:blocks/crate_netherite"
+  "random_sequence": "variedcommodities:blocks/crate_gold"
 }

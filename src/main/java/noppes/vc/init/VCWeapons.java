@@ -8,6 +8,7 @@ import java.util.Map;
 
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.registries.RegistryObject;
 import noppes.vc.items.ItemShieldBasic;
 import noppes.vc.items.ItemGun;
@@ -51,8 +52,18 @@ public final class VCWeapons {
    public static final RegistryObject<Item> MACHINE_GUN =
            VCItems.register("machine_gun", () -> new ItemMachineGun(durable(80)), ORDER);
    public static final RegistryObject<Item> MANA = item("mana", basic());
-   public static final RegistryObject<Item> WOODEN_STAFF =
-           staff("wooden_staff", VCTier.WOOD, VCItems.SPELL_NATURE, 5, 12);
+   // With Electroblob's Wizardry the Wooden Staff is a Wizardry wand that levels up (compat.ebwizardry.StaffWand);
+   // the mod is checked here by id so StaffWand (which uses Wizardry classes) is never loaded without it.
+   private static final boolean EBWIZARDRY = ModList.get().isLoaded("ebwizardry");
+   public static final RegistryObject<Item> WOODEN_STAFF = EBWIZARDRY
+           ? VCItems.register("wooden_staff", () -> noppes.vc.compat.ebwizardry.StaffWand.novice(), ORDER)
+           : staff("wooden_staff", VCTier.WOOD, VCItems.SPELL_NATURE, 5, 12);
+
+   static {
+      if (EBWIZARDRY) {
+         noppes.vc.compat.ebwizardry.StaffWand.registerTiers();   // apprentice/advanced/master staffs
+      }
+   }
    public static final RegistryObject<Item> STONE_STAFF =
            staff("stone_staff", VCTier.STONE, VCItems.SPELL_DARK, 5649239, 4400964);
    public static final RegistryObject<Item> IRON_STAFF =

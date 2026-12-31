@@ -1,0 +1,4 @@
+# Textures Claude made as placeholders (placeholder_stamp.py marker in the top-left corner).
+# Paths are relative to src/main/resources. An artist should redo each one.
+# (Dec 3 2026) The upgraded crates in assets/variedcommodities/textures/block/crate (the vanilla block
+# at 64x64 with enchanting-table glyphs on the frame beams) were accepted as final: no marker, not listed.

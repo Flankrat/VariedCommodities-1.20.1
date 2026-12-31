@@ -1,5 +1,8 @@
 package noppes.vc.client.model;
 
+import java.util.EnumSet;
+import java.util.Set;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -13,6 +16,7 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
@@ -39,6 +43,15 @@ public class SkirtModel extends HumanoidModel<LivingEntity> {
    /** MoBends 会改玩家潜行姿势，原作为它单独少挪一段。 */
    private static final boolean MO_BENDS = ModList.get().isLoaded("mobends");
 
+   /**
+    * Only one face of each panel (1.5.4). The panels are boxes without thickness, so their two sides lie in the same
+    * plane, and armor is drawn without culling: both were drawn on top of each other, with different texture pixels,
+    * and flickered (z-fighting; gold showed it most). One face is seen from both sides anyway, as in the original.
+    * West is the one with the original's texture position; it is mirrored so that its lit side is on the outside, or
+    * the skirt would be shaded as if seen from within.
+    */
+   private static final Set<Direction> ONE_FACE = EnumSet.of(Direction.WEST);
+
    private final ModelPart skirt;
 
    public SkirtModel(ModelPart root) {
@@ -50,12 +63,12 @@ public class SkirtModel extends HumanoidModel<LivingEntity> {
       MeshDefinition mesh = HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F);
       PartDefinition root = mesh.getRoot();
       PartDefinition skirt = root.addOrReplaceChild("skirt",
-              CubeListBuilder.create().texOffs(4, 18)
-                      .addBox(-2.6F, 9.0F, -2.6F, 0.0F, 9.0F, 2.0F),
+              CubeListBuilder.create().mirror().texOffs(4, 18)
+                      .addBox(-2.6F, 9.0F, -2.6F, 0.0F, 9.0F, 2.0F, ONE_FACE),
               PartPose.offsetAndRotation(2.4F, 0.0F, 0.0F, 0.3F, -0.2F, -0.2F));
       skirt.addOrReplaceChild("skirt_side",
-              CubeListBuilder.create().texOffs(6, 18)
-                      .addBox(-0.6F, 9.0F, 2.6F, 0.0F, 9.0F, 2.0F),
+              CubeListBuilder.create().mirror().texOffs(6, 18)
+                      .addBox(-0.6F, 9.0F, 2.6F, 0.0F, 9.0F, 2.0F, ONE_FACE),
               PartPose.rotation(0.0F, -Mth.HALF_PI, 0.0F));
       return LayerDefinition.create(mesh, 64, 32);
    }

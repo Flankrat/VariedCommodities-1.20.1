@@ -53,6 +53,8 @@ repositories {
         name = "BlameJared maven"
         url = 'https://maven.blamejared.com/'
     }
+    // Local jars (libs/*.jar, not committed): Electroblob's Wizardry Redux, see dependencies
+    flatDir { dirs 'libs' }
 }
 
 dependencies {
@@ -63,6 +65,11 @@ dependencies {
     compileOnly fg.deobf("mezz.jei:jei-1.20.1-common-api:${jei_version}")
     compileOnly fg.deobf("mezz.jei:jei-1.20.1-forge-api:${jei_version}")
     runtimeOnly fg.deobf("mezz.jei:jei-1.20.1-forge:${jei_version}")
+
+    // Soft dependency: Electroblob's Wizardry Redux (Wooden Staff as a Wizardry wand, compat/ebwizardry).
+    // Put its Forge jar in libs/ as electroblobs-wizardry-redux-<version>-forge.jar; it needs
+    // IElementValue.getElement(ItemStack) (Flankrat/ElectroblobsWizardryRedux, fix/plain-wand-magic-element).
+    compileOnly fg.deobf("blank:electroblobs-wizardry-redux:${ebwizardry_version}-forge")
 }
 
 jar {

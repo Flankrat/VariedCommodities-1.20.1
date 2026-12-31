@@ -32,10 +32,17 @@ public class BlockCouch extends BlockSeat {
    public static final BooleanProperty LEFT = BooleanProperty.create("left");
    public static final BooleanProperty RIGHT = BooleanProperty.create("right");
 
+   /** Seat surface height of the wooden couch, in blocks (1.2). */
+   public static final double SEAT_TOP = 0.3125D;
+
    private final DyeColor defaultColor;
 
    public BlockCouch(Properties props, DyeColor defaultColor) {
-      super(props, Block.box(0.0D, 0.0D, 0.0D, 16.0D, 8.0D, 16.0D));
+      this(props, defaultColor, SEAT_TOP);
+   }
+
+   protected BlockCouch(Properties props, DyeColor defaultColor, double seatHeight) {
+      super(props, Block.box(0.0D, 0.0D, 0.0D, 16.0D, 8.0D, 16.0D), seatHeight);
       this.defaultColor = defaultColor;
       registerDefaultState(defaultBlockState()
               .setValue(LEFT, false)

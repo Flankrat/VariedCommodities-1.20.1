@@ -1,0 +1,8 @@
+{
+  "parent": "variedcommodities:block/shape/tall_lamp_item",
+  "textures": {
+    "material": "minecraft:block/diamond_block",
+    "particle": "minecraft:block/diamond_block",
+    "wool": "minecraft:block/white_wool"
+  }
+}

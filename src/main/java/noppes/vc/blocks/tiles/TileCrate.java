@@ -1,9 +1,13 @@
 package noppes.vc.blocks.tiles;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
@@ -12,6 +16,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.network.NetworkHooks;
 import noppes.vc.blocks.BlockCrate;
@@ -32,7 +37,16 @@ import noppes.vc.init.VCBlockEntities;
  */
 public class TileCrate extends TileBasicContainer implements MenuProvider {
 
+   /** How many item types a crystal crate shows inside it (Iron Chests' crystal chest shows 8 too). */
+   public static final int DISPLAY_COUNT = 8;
+   private static final String TAG_DISPLAY = "Display";
+
    private final StorageTier tier;
+   /**
+    * Crystal crates only: the most plentiful item types inside, one of each, for the renderer.
+    * On the server it's what clients were last sent; on the client it's what to draw.
+    */
+   private List<ItemStack> display = List.of();
 
    public TileCrate(BlockPos pos, BlockState state) {
       this(pos, state, tierOf(state));
@@ -68,6 +82,107 @@ public class TileCrate extends TileBasicContainer implements MenuProvider {
       return this.tier.usesVanillaMenu()
               ? ChestMenu.sixRows(containerId, playerInventory, this)
               : new StorageMenu(containerId, playerInventory, this, this.tier);
+   }
+
+   // ── Crystal crate: show the contents ──────────────────────────────────
+
+   /** The item types a crystal crate shows (client side), empty for every other tier. */
+   public List<ItemStack> display() {
+      return this.display;
+   }
+
+   /**
+    * The top {@link #DISPLAY_COUNT} item types by total count, one item each. Same items with the
+    * same NBT count as one type, so a crate of 20 stacks of cobblestone shows one cobblestone.
+    */
+   private List<ItemStack> topItems() {
+      List<ItemStack> types = new ArrayList<>();   // one copy per type, count = total of that type
+      for (ItemStack stack : items()) {
+         if (stack.isEmpty()) {
+            continue;
+         }
+         ItemStack same = null;
+         for (ItemStack type : types) {
+            if (ItemStack.isSameItemSameTags(type, stack)) {
+               same = type;
+               break;
+            }
+         }
+         if (same == null) {
+            types.add(stack.copy());
+         } else {
+            same.grow(stack.getCount());   // a copy, so it may go past 64; only used for sorting
+         }
+      }
+      types.sort(Comparator.comparingInt(ItemStack::getCount).reversed());
+      List<ItemStack> top = new ArrayList<>();
+      for (int i = 0; i < Math.min(DISPLAY_COUNT, types.size()); i++) {
+         top.add(types.get(i).copyWithCount(1));
+      }
+      return top;
+   }
+
+   /** True if both lists show the same item types in the same order. */
+   private static boolean sameDisplay(List<ItemStack> a, List<ItemStack> b) {
+      if (a.size() != b.size()) {
+         return false;
+      }
+      for (int i = 0; i < a.size(); i++) {
+         if (!ItemStack.isSameItemSameTags(a.get(i), b.get(i))) {
+            return false;
+         }
+      }
+      return true;
+   }
+
+   /**
+    * Every change to the contents comes through here. A crystal crate sends its new top items to
+    * players nearby, but only when they really changed: hoppers call this many times a second,
+    * and moving items around without changing which types lead sends nothing.
+    */
+   @Override
+   public void setChanged() {
+      super.setChanged();
+      if (this.tier != StorageTier.CRYSTAL || this.level == null || this.level.isClientSide) {
+         return;
+      }
+      List<ItemStack> top = topItems();
+      if (!sameDisplay(top, this.display)) {
+         this.display = top;
+         BlockState state = getBlockState();
+         this.level.sendBlockUpdated(this.worldPosition, state, state, Block.UPDATE_CLIENTS);
+      }
+   }
+
+   /** Chunk load and block updates send this tag; a crystal crate adds its top items to it. */
+   @Override
+   public CompoundTag getUpdateTag() {
+      CompoundTag tag = super.getUpdateTag();
+      if (this.tier == StorageTier.CRYSTAL) {
+         this.display = topItems();   // what the client gets now is what it was last sent
+         ListTag list = new ListTag();
+         for (ItemStack stack : this.display) {
+            list.add(stack.save(new CompoundTag()));
+         }
+         tag.put(TAG_DISPLAY, list);
+      }
+      return tag;
+   }
+
+   /** Reads the top items on the client; on the server the tag (from disk) has none. */
+   @Override
+   public void load(CompoundTag tag) {
+      super.load(tag);
+      if (tag.contains(TAG_DISPLAY, Tag.TAG_LIST)) {
+         List<ItemStack> shown = new ArrayList<>();
+         for (Tag entry : tag.getList(TAG_DISPLAY, Tag.TAG_COMPOUND)) {
+            ItemStack stack = ItemStack.of((CompoundTag) entry);
+            if (!stack.isEmpty()) {
+               shown.add(stack);
+            }
+         }
+         this.display = shown;
+      }
    }
 
    // ── 升级搬运 ─────────────────────────────────────────────────────────

@@ -27,6 +27,7 @@ import noppes.vc.client.gui.ScreenCarpentry;
 import noppes.vc.client.gui.ScreenStorage;
 import noppes.vc.client.model.SkirtModel;
 import noppes.vc.client.renderer.BookRenderer;
+import noppes.vc.client.renderer.CrateRenderer;
 import noppes.vc.client.renderer.EmblemRenderer;
 import noppes.vc.client.renderer.PedestalRenderer;
 import noppes.vc.client.renderer.ProjectileRenderer;
@@ -94,7 +95,7 @@ public final class VCClient {
     * 落座用的隐形坐骑也必须注册渲染器，否则实体一生成客户端就崩。
     * 它永远不可见，用原版的 NoopRenderer 即可。
     *
-    * <p>方块实体渲染器只剩五个——家具本体全是 JSON 方块模型了，
+    * <p>方块实体渲染器只剩六个（第六个是水晶箱子的内容物）——家具本体全是 JSON 方块模型了，
     * 需要 BER 的只有"内容物"：展示品、武器、徽记、刻字、书。
     * 原作 27 个 TESR 里有 22 个画的是静态家具，那正是它在大基地掉帧的根因。
     */
@@ -109,6 +110,8 @@ public final class VCClient {
       event.registerBlockEntityRenderer(VCBlockEntities.BANNER.get(), EmblemRenderer::new);
       event.registerBlockEntityRenderer(VCBlockEntities.BIG_SIGN.get(), TextBlockRenderer::new);
       event.registerBlockEntityRenderer(VCBlockEntities.BOOK.get(), BookRenderer::new);
+      // crystal crates show their contents through the glass (empty list for every other tier)
+      event.registerBlockEntityRenderer(VCBlockEntities.CRATE.get(), CrateRenderer::new);
    }
 
    /**

@@ -55,11 +55,12 @@ public class VCItemModels extends ItemModelProvider {
       VCBlocks.COUCH_WOOL.values().forEach(block -> fromBlock(block, path(block)));
       VCBlocks.BEAM.values().forEach(block -> fromBlock(block, path(block)));
       VCBlocks.PEDESTAL.values().forEach(block -> fromBlock(block, path(block)));
-      // 双格方块的图标取下半格的模型（原作物品图标也只画下半截）
-      VCBlocks.WEAPON_RACK.values().forEach(block -> fromBlock(block, path(block)));
-      VCBlocks.TALL_LAMP.values().forEach(block -> fromBlock(block, path(block)));
-      VCBlocks.BANNER.values().forEach(block -> fromBlock(block, path(block)));
-      VCBlocks.WALL_BANNER.values().forEach(block -> fromBlock(block, path(block)));
+      // 1.2: these get their own whole-item inventory model (*_inventory, see VCBlockStates) instead of
+      // the lower half of the block, which cut the icon off
+      VCBlocks.WEAPON_RACK.values().forEach(block -> fromBlock(block, path(block) + "_inventory"));
+      VCBlocks.TALL_LAMP.values().forEach(block -> fromBlock(block, path(block) + "_inventory"));
+      VCBlocks.BANNER.values().forEach(block -> fromBlock(block, path(block) + "_inventory"));
+      VCBlocks.WALL_BANNER.values().forEach(block -> fromBlock(block, path(block) + "_inventory"));
       VCBlocks.CRYSTAL_BLOCK.values().forEach(block -> fromBlock(block, "crystal_block"));
       VCBlocks.PLACEHOLDER.forEach(block -> fromBlock(block, path(block)));
    }
